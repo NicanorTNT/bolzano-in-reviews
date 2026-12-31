@@ -1,0 +1,24 @@
+[
+  {
+    "nome": "Centro inventato",
+    "nucleo": [
+      "Piazza Esempio",
+      "Via dei Prototipi",
+      "Chiesa di San Campione",
+      "Fontana di Prova",
+      "Piazza del Collaudo",
+      "Mercatino Immaginario"
+    ]
+  },
+  {
+    "nome": "Musei inventati",
+    "nucleo": [
+      "Museo delle Ipotesi",
+      "Museo del Dato Mancante",
+      "Castel Finto",
+      "Funivia Fittizia",
+      "Galleria delle Bozze",
+      "Parco Segnaposto"
+    ]
+  }
+]

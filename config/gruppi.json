@@ -1,0 +1,24 @@
+[
+  {
+    "nome": "Centro e piazze",
+    "nucleo": [
+      "Piazza Walther",
+      "Duomo Maria Assunta",
+      "Via dei Portici",
+      "Via Argentieri",
+      "Piazza delle Erbe",
+      "Piazza del Municipio"
+    ]
+  },
+  {
+    "nome": "Musei e dintorni",
+    "nucleo": [
+      "Museo Archeologico dell'Alto Adige",
+      "Renon’s Cable Car",
+      "Castel Roncolo",
+      "Messner Mountain Museum MMM Firmian",
+      "Museo di Scienze Naturali dell'Alto Adige",
+      "Museo Mercantile"
+    ]
+  }
+]

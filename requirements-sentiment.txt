@@ -1,0 +1,4 @@
+# Servono solo per bolzano/sentiment.py, insieme a Ollama (https://ollama.com)
+torch==2.6.0
+transformers==5.2.0
+ollama
