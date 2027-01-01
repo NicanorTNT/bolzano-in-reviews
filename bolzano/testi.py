@@ -78,7 +78,7 @@ def risultati_bolzano(s):
     dopo = s.periodo(DOPO)
     senza_bunker = quota([r for r in dopo if not bunker(r)], musei)
     archeologico = s.prima_dopo(s.struttura("Museo Archeologico dell'Alto Adige"))
-    passaggi = {t: "{}% → {}%".format(*(it(x) for x in s.prima_dopo(s.tipo(t))))
+    passaggi = {t: "dal {}% al {}%".format(*(it(x) for x in s.prima_dopo(s.tipo(t))))
                 for t in ("Enogastronomia e locali", "Funivie e trasporti", "Tour ed esperienze")}
     tour = [r for r in s.recensioni if s.tipo("Tour ed esperienze")(r)]
     mercatino = [r for r in s.validi if s.struttura("Mercatino di Natale di Bolzano")(r)]
@@ -101,36 +101,36 @@ def risultati_bolzano(s):
     verifica(max(voti, key=voti.get) == "Tour ed esperienze", "i tour hanno i voti migliori")
     verifica(s.piu_strutture(PRIMA) > s.piu_strutture(DOPO), "si combinano meno tappe")
     return [
-        ("Le recensioni crescono fino al 2016, poi calano.",
+        ("Le recensioni calano dal 2016, prima del Covid",
          f"Da {intero(a[2016])} nel 2016 a {intero(a[2019])} nel 2019, {intero(a[2021])} nel 2021 "
          f"e {intero(a[2025])} nel 2025.",
          "Il calo inizia prima del Covid. Può dipendere da un minor uso di TripAdvisor o da una raccolta "
          "incompleta: non dimostra che i turisti siano diminuiti.", "anni", "Vedi il trend annuale"),
-        ("Dicembre e agosto sono i mesi di punta.",
+        ("Dicembre e agosto sono i mesi di punta",
          f"Valgono il {it(mesi[12])}% e il {it(mesi[8])}% delle visite recensite. I più deboli sono "
          f"febbraio ({it(mesi[2])}%) e marzo ({it(mesi[3])}%).",
          f"Il {intero(quota(mercatino, dicembre))}% delle recensioni del Mercatino di Natale riguarda dicembre.",
          "stagioni", "Vedi la stagionalità"),
-        ("L'estate pesa di più, dicembre di meno.",
+        ("Dopo il Covid l'estate pesa di più, dicembre di meno",
          "Tra il 2012-2019 e il 2022-2025 l'estate passa dal {}% al {}%, dicembre dal {}% al {}%.".format(
              *(it(x) for x in s.prima_dopo(estate) + s.prima_dopo(dicembre))),
          None, "stagioni", "Confronta i periodi"),
-        ("I musei crescono solo grazie a Bunker H.",
+        ("I musei crescono solo grazie a Bunker H",
          "Salgono dal {}% al {}%. ".format(*(it(x) for x in s.prima_dopo(musei)))
          + f"Senza Bunker H, che da solo vale il {it(quota(dopo, bunker))}%, sarebbero al {it(senza_bunker)}%.",
          "Il Museo Archeologico scende dal {}% al {}%.".format(*(it(x) for x in archeologico)),
          "anni", "Vedi i tre periodi"),
-        ("Meno piazze, più esperienze.",
+        ("Calano piazze e vie, crescono locali, funivie e tour",
          "Piazze e vie scendono dal {}% al {}%. ".format(*(it(x) for x in s.prima_dopo(s.tipo("Piazze e vie"))))
          + "Salgono enogastronomia ({}), funivie e trasporti ({}) e tour ({}).".format(*passaggi.values()),
          f"Il {intero(100 * n_transfer / trasporti.total())}% delle recensioni recenti su funivie e trasporti "
          "viene da un solo servizio di transfer.",
          "anni", "Vedi i tipi anno per anno"),
-        ("I tour hanno i voti migliori.",
+        ("I tour hanno i voti migliori",
          f"Voto medio {it(voto_medio(tour), 2)}, contro {it(voto_medio(s.recensioni), 2)} in generale.",
          f"Sentiment positivo nelle recensioni in italiano: {it(positive(tour))}%, "
          f"contro {it(positive(s.recensioni))}% in generale.", "cosa", "Confronta i tipi di visita"),
-        ("Si combinano meno tappe.",
+        ("Meno persone recensiscono più di una struttura",
          f"Chi recensisce almeno due strutture scende dal {it(s.piu_strutture(PRIMA))}% del 2012-2019 "
          f"al {it(s.piu_strutture(DOPO))}% del 2022-2025.", None, "collegamenti", "Apri la mappa"),
     ]
@@ -140,9 +140,9 @@ def risultati_generici(s):
     """Usati con i dati di esempio, dove le strutture sono inventate."""
     anno, n = s.anni.most_common(1)[0]
     return [
-        ("Anno con più recensioni.", f"{anno}, con {intero(n)} visite recensite.", None,
+        ("Anno con più recensioni", f"{anno}, con {intero(n)} visite recensite.", None,
          "anni", "Vedi il trend annuale"),
-        ("Voto medio.", f"{it(voto_medio(s.recensioni), 2)} su 5.", None, "cosa", "Confronta i tipi di visita"),
+        ("Voto medio", f"{it(voto_medio(s.recensioni), 2)} su 5.", None, "cosa", "Confronta i tipi di visita"),
     ]
 
 
@@ -153,7 +153,7 @@ def protetto(testo):
 def elenco_risultati(risultati):
     voci = []
     for titolo, testo, nota, scheda, link in risultati:
-        dopo = f'<span class="ip">{protetto(nota)}</span>' if nota else "<br>"
+        dopo = f'<span class="ip">{protetto(nota)}</span>' if nota else ""
         voci.append(f'<li><strong>{protetto(titolo)}</strong>{protetto(testo)}{dopo}'
                     f'<a href="#{scheda}" data-tab="{scheda}">{protetto(link)}</a></li>')
     return "\n".join(voci)

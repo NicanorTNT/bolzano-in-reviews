@@ -13,9 +13,9 @@ const $ = i => document.getElementById(i),
   TV = ['Non indicato', 'In coppia', 'Con amici', 'Da solo', 'Per affari'],
   LN = ['Italiano', 'Tedesco', 'Inglese', 'Altre', 'Non indicata'],
   PE = [
-    ['2012-2019', 2012, 2019, 'var(--c1)'],
-    ['2020-2021', 2020, 2021, 'var(--c2)'],
-    ['2022-2025', 2022, 2025, 'var(--c3)']
+    ['2012-2019', 2012, 2019, 'var(--prima)'],
+    ['2020-2021', 2020, 2021, 'var(--covid)'],
+    ['2022-2025', 2022, 2025, 'var(--dopo)']
   ],
   Y0 = 2012,
   Y1 = 2025,
@@ -91,15 +91,15 @@ function bars(rows, max) {
   }, el('span', {}, r.l), el('div', {
     class: 'tr'
   }, el('i', {
-    style: `width:calc((100% - 64px)*${r.v/max})`
+    style: `width:calc((100% - 64px)*${r.v/max})` + (r.c ? `;background:${r.c}` : '')
   }), el('span', {}, r.t))))
 }
 
 function cell(p, max, tip, txt) {
   const x = max ? Math.min(1, p / max) : 0;
   return el('td', {
-    class: 'c' + (x > .82 ? ' hi' : ''),
-    style: `--p:${(x*100).toFixed(0)}%`,
+    class: 'c',
+    style: `--p:${x.toFixed(2)}`,
     'data-tip': tip
   }, txt)
 }
@@ -110,7 +110,7 @@ const nice = m => {
 
 function columns(host, lab, val, o) {
   host = $(host);
-  const W = Math.max(host.clientWidth, 280),
+  const W = Math.max(host.clientWidth, 200),
     H = o.h || 250,
     l = 44,
     b = o.sub ? 40 : 24,
@@ -144,7 +144,7 @@ function columns(host, lab, val, o) {
       x2: W,
       y1: y(v),
       y2: y(v),
-      stroke: v ? 'var(--grid)' : 'var(--base)'
+      stroke: v ? 'var(--linea)' : 'var(--base)'
     }), sv('text', {
       x: l - 6,
       y: y(v) + 4,
@@ -152,11 +152,10 @@ function columns(host, lab, val, o) {
     }, o.ax(v)))
   }
   lab.forEach((q, i) => {
-    const w = Math.min(24, bw - 4),
+    const w = Math.min(46, bw * .7),
       x = l + i * bw + (bw - w) / 2,
       yy = y(val[i]),
       h = H - b - yy,
-      r = Math.min(4, h),
       g = sv('g', {
         'data-tip': o.tip(i)
       });
@@ -167,11 +166,14 @@ function columns(host, lab, val, o) {
       height: H - b - t,
       fill: 'transparent'
     }));
-    if (h > 0) g.append(sv('path', {
-      d: `M${x},${H-b}V${yy+r}q0,${-r} ${r},${-r}H${x+w-r}q${r},0 ${r},${r}V${H-b}Z`,
-      fill: 'var(--c1)'
+    if (h > 0) g.append(sv('rect', {
+      x,
+      y: yy,
+      width: w,
+      height: h,
+      fill: 'var(--barra)'
     }));
-    if (bw > 30 && val[i]) g.append(sv('text', {
+    if (bw > 38 && val[i] && o.lb) g.append(sv('text', {
       x: x + w / 2,
       y: yy - 5,
       'text-anchor': 'middle',
@@ -199,7 +201,7 @@ function lines(host, lab, ser, o) {
     l = o.l || 40,
     t = 10,
     b = 22,
-    rr = 8,
+    rr = o.nomi ? 82 : 8, // spazio a destra per i nomi delle linee
     mx = Math.max(...ser.flatMap(s => s.v || [0]));
   if (!mx) {
     host.replaceChildren(vuoto());
@@ -232,7 +234,7 @@ function lines(host, lab, ser, o) {
     x2: W - rr,
     y1: y(v),
     y2: y(v),
-    stroke: v ? 'var(--grid)' : 'var(--base)'
+    stroke: v ? 'var(--linea)' : 'var(--base)'
   }), sv('text', {
     x: l - 6,
     y: y(v) + 4,
@@ -251,11 +253,30 @@ function lines(host, lab, ser, o) {
         points: k.v.map((v, i) => x(i) + ',' + y(v)).join(' '),
         fill: 'none',
         stroke: k.c,
-        'stroke-width': 2,
+        'stroke-width': 2.5,
         'stroke-linejoin': 'round',
         'stroke-linecap': 'round'
       }))
     }
+  // il nome sta accanto alla fine della linea, distanziato se due linee finiscono vicine
+  if (o.nomi) {
+    const fine = ser.filter(k => k.v).map((k, i) => [y(k.v[k.v.length - 1]), i]).sort((a, b) => a[0] - b[0]);
+    let prima = -99;
+    for (const [q, i] of fine) {
+      const yy = Math.max(q, prima + 17);
+      prima = yy;
+      s.append(sv('path', {
+        d: `M${W - rr + 3},${q}L${W - rr + 12},${yy}`,
+        stroke: ser.filter(k => k.v)[i].c,
+        'stroke-width': 1.5,
+        fill: 'none'
+      }), sv('text', {
+        x: W - rr + 16,
+        y: yy + 4,
+        class: 'v'
+      }, o.nomi[i]))
+    }
+  }
   const c = sv('line', {
       y1: t,
       y2: H - b,
@@ -265,7 +286,7 @@ function lines(host, lab, ser, o) {
     dots = ser.filter(k => k.v).map(k => [k, sv('circle', {
       r: 4,
       fill: k.c,
-      stroke: 'var(--s)',
+      stroke: 'var(--carta)',
       'stroke-width': 2,
       visibility: 'hidden'
     })]);
@@ -287,6 +308,63 @@ function lines(host, lab, ser, o) {
   s.addEventListener('pointerleave', () => {
     for (const n of [c, ...dots.map(d => d[1])]) n.setAttribute('visibility', 'hidden');
     notip()
+  });
+  host.replaceChildren(s)
+}
+// Due serie a confronto, una sopra e una sotto la stessa linea.
+function riflesso(host, voci, sopra, sotto, o) {
+  host = $(host);
+  const W = Math.max(host.clientWidth, 280),
+    stretto = W < 600,
+    H = stretto ? 330 : 430,
+    fascia = 30, // striscia centrale con i nomi delle voci
+    mx = Math.max(...sopra.v, ...sotto.v);
+  if (!mx) {
+    host.replaceChildren(vuoto());
+    return
+  }
+  const scala = (H - fascia - 44) / (Math.max(...sopra.v) + Math.max(...sotto.v)),
+    linea = 22 + Math.max(...sopra.v) * scala,
+    bw = W / voci.length,
+    s = sv('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      height: H,
+      role: 'img',
+      'aria-label': `${o.aria}: ${sopra.nome} sopra, ${sotto.nome} sotto`
+    });
+  voci.forEach((m, i) => {
+    const g = sv('g', {
+      'data-tip': `${m}\n${sopra.nome}: ${f(sopra.v[i])}%\n${sotto.nome}: ${f(sotto.v[i])}%`
+    });
+    g.append(sv('rect', {
+      x: i * bw,
+      width: bw,
+      height: H,
+      fill: 'transparent'
+    }));
+    for (const [z, giu] of [[sopra, 0], [sotto, 1]]) {
+      const h = z.v[i] * scala,
+        y = giu ? linea + fascia : linea - h;
+      g.append(sv('rect', {
+        x: i * bw + 1,
+        y,
+        width: bw - 2,
+        height: h,
+        fill: z.c
+      }));
+      if (z.v[i]) g.append(sv('text', {
+        x: (i + .5) * bw,
+        y: giu ? y + h + 16 : y - 6,
+        'text-anchor': 'middle',
+        class: 'v'
+      }, f(z.v[i], 0) + (stretto ? '' : '%')))
+    }
+    g.append(sv('text', {
+      x: (i + .5) * bw,
+      y: linea + fascia / 2 + 4,
+      'text-anchor': 'middle'
+    }, stretto ? o.breve(m) : m));
+    s.append(g)
   });
   host.replaceChildren(s)
 }
@@ -322,15 +400,15 @@ for (let y = 2026; y >= 2010; y--) {
 $('f0').prepend(el('option', {
   value: '',
   selected: ''
-}, 'Inizio'));
+}, 'inizio'));
 $('f1').prepend(el('option', {
   value: '',
   selected: ''
-}, 'Fine'));
+}, 'fine'));
 $('f0').value = $('f1').value = '';
 $('ft').append(el('option', {
   value: ''
-}, 'Tutti'), ...T.map((t, i) => el('option', {
+}, 'tutti i tipi di visita'), ...T.map((t, i) => el('option', {
   value: i
 }, t)));
 
@@ -339,7 +417,7 @@ function attOpt() {
     v = $('fa').value;
   $('fa').replaceChildren(el('option', {
     value: ''
-  }, 'Tutte'), ...T.map((n, i) => i).filter(i => t === '' || +t === i).map(i => el('optgroup', {
+  }, 'tutte le attrazioni'), ...T.map((n, i) => i).filter(i => t === '' || +t === i).map(i => el('optgroup', {
     label: T[i]
   }, ...A.map((a, j) => j).filter(j => A[j][1] === i && nR[j]).sort((a, b) => nR[b] - nR[a]).map(j => el(
     'option', {
@@ -391,14 +469,11 @@ function draw() {
   // numeri chiave e attrazioni
   put('kp', ...[
     ['Visite recensite', nf.format(n), nf.format(R.length)],
-    ['Attrazioni recensite', nf.format(byA.filter(Boolean).length), nf.format(nR.filter(Boolean).length)],
+    ['Attrazioni', nf.format(byA.filter(Boolean).length), nf.format(nR.filter(Boolean).length)],
     ['Voto medio', n ? f(mean(F), 2) : '–', TOT[0]],
-    ['Sentiment positivo (in italiano)', pos(F), TOT[1]]
-  ].map(([a, b, c]) => el('div', {
-    class: 'k'
-  }, el('span', {
-    class: 'm'
-  }, a), el('b', {}, b), n < R.length ? el('small', {}, 'Senza filtri: ' + c) : null)));
+    ['Positive (in italiano)', pos(F), TOT[1]]
+  ].map(([nome, v, tutto]) => el('div', {}, el('dt', {}, nome, n < R.length ? el('small', {}, 'Senza filtri: ' + tutto) :
+    null), el('dd', {}, v))));
   const tp = byA.map((v, i) => [v, i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
   put('top', ...(n ? bars(tp.slice(0, 12).map(([v, i]) => ({
     l: A[i][0],
@@ -484,14 +559,30 @@ function draw() {
     tip: i => `${nf.format(cy[i])} visite recensite\n${ys[i]}\nVariazione: ${vv[i]}`
   });
   columns('an0', ys, cy, {
-    h: 210,
+    h: 170,
     aria: 'Visite recensite per anno',
     band: cov,
     ax: v => nf.format(v),
-    lb: v => nf.format(v),
     sh: 2,
     tip: i => `${nf.format(cy[i])} visite recensite\n${ys[i]}\nVariazione: ${vv[i]}`
   });
+  // grafico principale: i mesi di chi scrive in italiano e di chi scrive in un'altra lingua
+  const perLingua = [V.filter(r => r[6] === 0), V.filter(r => r[6] > 0 && r[6] < 4)].map(q => {
+    const mesi = cnt(q, r => r[2] - 1, 12);
+    return [mesi.map(v => q.length ? 100 * v / q.length : 0), q.length]
+  });
+  const LATI = [['In italiano', 'var(--porfido)'], ['In altre lingue', 'var(--cielo)']];
+  riflesso('grande', MM, ...LATI.map(([nome, c], i) => ({
+    nome,
+    c,
+    v: perLingua[i][0]
+  })), {
+    aria: 'Quota di visite recensite per mese',
+    breve: m => m[0]
+  });
+  put('grandeT', ...LATI.map(([nome, c], i) => el('span', {
+    style: '--k:' + c
+  }, `${nome}, ${i ? 'sotto' : 'sopra'} (${nf.format(perLingua[i][1])}${nTxt(perLingua[i][1])})`)));
   columns('ms0', MM, mm.map(v => N ? 100 * v / N : 0), {
     h: 200,
     aria: 'Quota per mese',
@@ -513,7 +604,7 @@ function draw() {
       $('sm').append(q);
       lines(h, ys, [{
         v: ty[i],
-        c: 'var(--c1)'
+        c: 'var(--barra)'
       }], {
         h: 120,
         two: true,
@@ -586,6 +677,7 @@ function draw() {
     v: p.n ? p.m.map(v => 100 * v / p.n) : null
   })), {
     h: 270,
+    nomi: pp.filter(p => p.n).map(p => p.l),
     aria: 'Quota per mese nei tre periodi',
     ax: v => f(v, v % 1 ? 1 : 0) + '%',
     tip: i => `${MM[i]}\n` + pp.map(p => `${p.l}: ${pc(p.m[i],p.n)} (${nf.format(p.m[i])})`).join('\n')
@@ -633,10 +725,10 @@ function show(id, foc) {
   if (g) gInit();
   go();
   if (g) gMini();
-  document.title = TABS[ids.indexOf(id)].textContent + ' | Bolzano: cosa si visita, quando e come cambia';
+  document.title = TABS[ids.indexOf(id)].textContent + ' | Bolzano';
   if (ch) {
-    const y = $('bar').getBoundingClientRect().top + scrollY,
-      h = document.querySelector('header').offsetHeight;
+    const testata = document.querySelector('header'),
+      h = testata.offsetTop + testata.offsetHeight;
     if (scrollY > h) scrollTo(0, h)
   }
 }
@@ -722,9 +814,9 @@ $('hA').textContent = nf.format(nR.filter(Boolean).length);
 const G = D.G,
   NG = G.n.length,
   GRP = [
-    ['Città e cultura', [0, 1, 2, 3, 7], 'var(--c1)'],
-    ['Natura, tour e trasporti', [4, 5, 8, 10], 'var(--c2)'],
-    ['Gusto e shopping', [6, 9], 'var(--c3)'],
+    ['Città e cultura', [0, 1, 2, 3, 7], 'var(--porfido)'],
+    ['Natura, tour e trasporti', [4, 5, 8, 10], 'var(--vigne)'],
+    ['Gusto e shopping', [6, 9], 'var(--mele)'],
     ['Altro', [11], 'var(--base)']
   ],
   gcol = i => GRP.find(g => g[1].includes(A[G.n[i]][1]))[2],
@@ -742,12 +834,12 @@ $('gf').append(el('option', {
 }, '–'), ...[0, 1, 2, 3].map(i => el('option', {
   value: i
 }, G.f[i][0])));
-const GCOL = ['var(--c1)', 'var(--c2)'],
+const GCOL = ['var(--porfido)', 'var(--cielo)'],
   byG = () => $('gc').value === 'g',
-  ncol = i => byG() ? (GCOL[G.g[i]] || 'var(--mut)') : gcol(i),
+  ncol = i => byG() ? (GCOL[G.g[i]] || 'var(--base)') : gcol(i),
   gname = i => G.g[i] < 0 ? 'Nessun gruppo stabile' : 'Gruppo: ' + G.gn[G.g[i]];
 const gleg = () => put('gl', ...(byG() ? [...G.gn.map((n, j) => [n, GCOL[j]]), ['Nessun gruppo stabile',
-  'var(--mut)']] : GRP.slice(0, 3).map(g => [g[0], g[2]])).map(g => el('span', {
+  'var(--base)']] : GRP.slice(0, 3).map(g => [g[0], g[2]])).map(g => el('span', {
   style: '--k:' + g[1]
 }, g[0])));
 gleg();
@@ -872,7 +964,7 @@ function gInit() {
       cy: y,
       r: 0,
       fill: ncol(i),
-      stroke: 'var(--s)',
+      stroke: 'var(--carta)',
       'stroke-width': 1.5
     });
     g.append(h, c);
@@ -970,7 +1062,7 @@ function gDraw() {
     c.style.r = v ? rr(i) + 'px' : '0px';
     h.setAttribute('r', v ? Math.max(12, rr(i)) : 0);
     c.style.opacity = o;
-    c.setAttribute('stroke', i === sel ? 'var(--ink)' : 'var(--s)');
+    c.setAttribute('stroke', i === sel ? 'var(--ink)' : 'var(--carta)');
     g.style.pointerEvents = v ? 'auto' : 'none';
     g.setAttribute('data-tip',
       `${gn(i)}\n${T[A[G.n[i]][1]]}\n${gname(i)}\n${nf.format(v)} visitatori, ${nf.format(G.m[i][fr])} anche in altre strutture` +
@@ -1080,7 +1172,7 @@ function gMini() {
         cy: y,
         r: rr(i),
         fill: ncol(i),
-        stroke: 'var(--s)',
+        stroke: 'var(--carta)',
         'stroke-width': 1,
         opacity: on.has(i) ? 1 : .3,
         'data-tip': `${gn(i)}\n${nf.format(G.v[i][fr])} visitatori, ${nf.format(G.m[i][fr])} anche in altre strutture`

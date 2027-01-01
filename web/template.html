@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bolzano: cosa si visita, quando e come cambia</title>
+<title>Bolzano</title>
 <style>
 __CSS__
 </style></head><body>
-<a class="skip" href="#main">Vai al contenuto</a><header class="w">__AVVISO__<h1>Bolzano: cosa si visita, quando e come cambia</h1>
-<p>Analisi delle recensioni TripAdvisor di <span id="hA"></span> attrazioni. Ogni recensione vale come una <strong>visita recensita</strong>: è una stima, non un conteggio dei turisti.</p></header>
+<a class="skip" href="#main">Vai al contenuto</a>__AVVISO__
+<header class="w"><h1>Bolzano</h1>
+<p>Cosa si visita, quando e come è cambiato, nelle recensioni TripAdvisor di <span id="hA"></span> attrazioni, 2012-2025. Ogni recensione vale come una visita recensita: è una stima, non un conteggio dei turisti.</p></header>
 <div id="bar">
 <div class="w">
 <div class="tabs" role="tablist" aria-label="Schede della dashboard">
@@ -17,30 +18,33 @@ __CSS__
 <button type="button" role="tab" id="t-dati" aria-controls="p-dati" aria-selected="false" tabindex="-1">Dati e limiti</button></div>
 <button type="button" id="fb" aria-expanded="false" aria-controls="ff">Filtri</button>
 <div class="f" id="ff">
-<label>Dal<select id="f0"></select></label>
-<label>Al<select id="f1"></select></label>
-<label>Stagione<select id="fs"><option value="">Tutte</option><option value="0">Inverno (dic-feb)</option><option value="1">Primavera (mar-mag)</option><option value="2">Estate (giu-ago)</option><option value="3">Autunno (set-nov)</option></select></label>
-<label>Tipo di visita<select id="ft"></select></label>
-<label>Attrazione<select id="fa"></select></label>
-<button id="fr" type="button">Azzera filtri</button><span id="stato" aria-live="polite"></span></div></div></div>
+<label>Mostra<select id="ft"></select></label>
+<label>per<select id="fa"></select></label>
+<label>da<select id="f0"></select></label>
+<label>a<select id="f1"></select></label>
+<label>in<select id="fs"><option value="">tutte le stagioni</option><option value="0">inverno (dic-feb)</option><option value="1">primavera (mar-mag)</option><option value="2">estate (giu-ago)</option><option value="3">autunno (set-nov)</option></select></label>
+<button id="fr" type="button">Azzera</button><span id="stato" aria-live="polite"></span></div></div></div>
 <main class="w" id="main" tabindex="-1">
 <section role="tabpanel" id="p-sintesi" aria-labelledby="t-sintesi" tabindex="-1" hidden>
-<h2>Sintesi</h2><p class="m">I numeri principali e cosa raccontano.</p>
-<div class="kp" id="kp"></div>
+<h2>Un anno a Bolzano, in italiano e nelle altre lingue</h2><p class="m">Quota di visite recensite in ciascun mese, secondo la lingua della recensione.</p>
+<div class="lg" id="grandeT"></div>
+<div id="grande"></div>
 <div class="gs">
-<div class="k">
-<h3>Risultati principali</h3><p class="m">Calcolati su tutti i dati: non cambiano con i filtri.</p>
-<ol class="ris">__RIS__</ol></div>
 <div>
-<div class="k">
-<h3>Visite recensite per anno</h3><p class="m">Totale annuo, 2012-2025. In grigio il periodo Covid.</p>
+<h3>In numeri</h3>
+<dl class="num" id="kp"></dl>
+<h4>Visite recensite per anno</h4>
 <div id="an0"></div></div>
+<div>
+<h3>Cosa si vede nei dati</h3><p class="m">Su tutte le recensioni, qualunque sia il filtro.</p>
+<ul class="ris">__RIS__</ul></div></div>
+<div class="g2">
 <div class="k">
 <h3>Visite recensite per mese</h3><p class="m">Quota di ciascun mese, 2012-2025.</p>
 <div id="ms0"></div></div>
 <div class="k">
 <h3>Tipi di visita</h3><p class="m">Quota di ciascun tipo nella selezione.</p>
-<div id="tq0"></div></div></div></div></section>
+<div id="tq0"></div></div></div></section>
 <section role="tabpanel" id="p-cosa" aria-labelledby="t-cosa" tabindex="-1" hidden>
 <h2>Cosa si visita e chi lo visita</h2><p class="m">Le attrazioni, i tipi di visita e il profilo di chi recensisce.</p>
 <div class="k">
@@ -128,7 +132,7 @@ __CSS__
 <div id="gd"></div></div></div></div>
 <div class="k">
 <h3>Gruppi di strutture visitate insieme</h3><p class="m">Le strutture di un gruppo hanno tra loro più visitatori in comune di quanto ci si aspetti. Il gruppo è calcolato su tutto il 2012-2025 e non cambia con il periodo scelto. __GRU__</p>
-<div class="g2" id="gg" style="margin:12px 0"></div><h4>Chi unisce i due gruppi</h4>
+<div class="g2 vicini" id="gg"></div><h4>Chi unisce i due gruppi</h4>
 <div class="tw" id="gu"></div></div>
 <div class="k">
 <h3>Prima, durante e dopo il Covid</h3><p class="m">La stessa mappa nei tre periodi, con i 60 collegamenti più forti di ciascuno.</p>
@@ -145,7 +149,7 @@ __CSS__
 <div class="tw" id="gh"></div></div></section>
 <section role="tabpanel" id="p-dati" aria-labelledby="t-dati" tabindex="-1" hidden>
 <h2>Dati e limiti</h2>
-<div class="k">__LIM__</div></section></main>
+__LIM__</section></main>
 <div id="tip" role="tooltip"></div>
 <script id="D" type="application/json">__DATA__</script>
 <script>

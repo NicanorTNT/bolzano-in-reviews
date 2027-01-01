@@ -19,8 +19,8 @@ SENTIMENT = {"negative": 0, "neutral": 1, "positive": 2}
 VIAGGI = {"In coppia": 1, "Con amici": 2, "Da solo": 3, "Per affari": 4}
 LINGUE = {"it": 0, "de": 1, "en": 2, "it-x-mtfrom-en": 2, None: 4}
 ALTRA_LINGUA = 3
-AVVISO_ESEMPIO = ('<p class="k"><strong>Dati inventati.</strong> Attività, utenti e recensioni di questa pagina '
-                  "non esistono: mostrano come funziona la dashboard. I risultati reali sono nel README.</p>")
+AVVISO_ESEMPIO = ('<div class="avviso"><p class="w"><strong>Dati inventati.</strong> Attività, utenti e recensioni di '
+                  "questa pagina non esistono. I risultati reali sono nel README.</p></div>")
 SENZA_OSSERVAZIONI = "Con i dati reali qui compaiono le osservazioni sulla rete."
 
 

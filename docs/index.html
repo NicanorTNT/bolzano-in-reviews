@@ -1,821 +1,214 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bolzano: cosa si visita, quando e come cambia</title>
+<title>Bolzano</title>
 <style>
+/* I colori vengono dai luoghi: il porfido dei palazzi, il cielo, le vigne, le mele. */
 :root {
   color-scheme: light;
-  --page: #f9f9f9;
-  --s: #fff;
-  --ink: #191919;
-  --ink2: #666;
-  --grid: #e7e7e7;
-  --base: #c2c2c2;
-  --bd: rgba(11, 11, 11, .12);
-  --c1: #257de0;
-  --c2: #f47230;
-  --c3: #00b894;
-  --heat: #1757ac;
-  --band: rgba(11, 11, 11, .055)
+  --carta: #fff;
+  --fondo: #eef1f2;
+  --ink: #1f2629;
+  --ink2: #566166;
+  --linea: #dde2e4;
+  --base: #8c979c;
+  --barra: #6d7a80;
+  --porfido: #a8322a;
+  --cielo: #1878a6;
+  --mele: #d99a12;
+  --vigne: #5b8c3a;
+  --prima: #9aa6ab;
+  --covid: #65737a;
+  --dopo: #263238;
+  --heat: #35505c;
+  --fino: 62%; /* oltre, il testo scuro non si legge più */
+  --band: #eef1f2;
+  --link: #14618a;
+  --testo: Bahnschrift, "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
 }
 
-@media(prefers-color-scheme:dark) {
+@media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0b0b0b;
-    --s: #191919;
-    --ink: #efefef;
-    --ink2: #9c9c9c;
-    --grid: #303030;
-    --base: #474747;
-    --bd: rgba(255, 255, 255, .14);
-    --c1: #338ced;
-    --c2: #e76624;
-    --c3: #00a888;
-    --heat: #2370cd;
-    --band: rgba(255, 255, 255, .07)
+    --carta: #171c1e;
+    --fondo: #20272a;
+    --ink: #e6ebec;
+    --ink2: #a3afb3;
+    --linea: #323b3f;
+    --base: #6f7c81;
+    --barra: #8b999f;
+    --porfido: #c23f36;
+    --cielo: #4a9fd0;
+    --mele: #c98d12;
+    --vigne: #1f7d5c;
+    --prima: #66747a;
+    --covid: #97a5ab;
+    --dopo: #e6ebec;
+    --heat: #a9c3ce;
+    --fino: 50%;
+    --band: #242c2f;
+    --link: #7fbfe0;
   }
 }
 
-* {
-  box-sizing: border-box
-}
-
-html {
-  scroll-padding-top: var(--sp, 130px)
-}
-
-body {
-  margin: 0;
-  background: var(--page);
-  color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
-}
-
-.w {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px
-}
-
-header {
-  padding: 28px 0 16px
-}
-
-h1 {
-  font-size: 28px;
-  line-height: 1.2;
-  margin: 0 0 8px;
-  text-wrap: balance
-}
-
-h2 {
-  font-size: 21px;
-  margin: 0 0 4px
-}
-
-h3 {
-  font-size: 16px;
-  margin: 0 0 2px
-}
-
-p {
-  margin: 0 0 8px;
-  max-width: 78ch
-}
-
-.m {
-  color: var(--ink2);
-  font-size: 13.5px
-}
-
-#bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--page);
-  border-bottom: 1px solid var(--bd);
-  padding: 10px 0
-}
-
-.f {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: end
-}
-
-.f label {
-  font-size: 12.5px;
-  color: var(--ink2);
-  display: grid;
-  gap: 2px
-}
-
-select,
-input,
-button {
-  font: inherit;
-  font-size: 14px;
-  color: var(--ink);
-  background: var(--s);
-  border: 1px solid var(--base);
-  border-radius: 6px;
-  padding: 6px 8px;
-  min-height: 36px;
-  max-width: 100%
-}
-
-button {
-  cursor: pointer
-}
-
-button:hover {
-  border-color: var(--c1)
-}
-
-button:disabled {
-  opacity: .45;
-  cursor: default
-}
-
-:focus-visible {
-  outline: 2px solid var(--c1);
-  outline-offset: 2px
-}
-
-#fa {
-  width: 250px
-}
-
-#stato {
-  font-size: 13.5px;
-  margin-top: 8px
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: 10px;
-  font-size: 14px
-}
-
-a {
-  color: var(--c1)
-}
-
-section {
-  padding: 30px 0 6px
-}
-
-.k {
-  background: var(--s);
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  padding: 16px 18px;
-  margin: 14px 0;
-  min-width: 0
-}
-
-.g2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px
-}
-
-.g2>.k {
-  margin: 0
-}
-
-.kp {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 14px;
-  margin: 14px 0
-}
-
-.kp .k {
-  margin: 0
-}
-
-.kp b {
-  display: block;
-  font-size: 30px;
-  line-height: 1.15;
-  font-weight: 600
-}
-
-.kp .k:first-child b {
-  font-size: 48px
-}
-
-.br {
-  display: grid;
-  grid-template-columns: minmax(110px, 34%) 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 3px 0;
-  font-size: 14px
-}
-
-.br>span {
-  text-align: right;
-  overflow-wrap: anywhere;
-  line-height: 1.25
-}
-
-.tr {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0
-}
-
-.tr i {
-  display: block;
-  height: 16px;
-  background: var(--c1);
-  border-radius: 0 4px 4px 0;
-  min-width: 1px;
-  flex: none
-}
-
-.br:hover i {
-  filter: brightness(1.12)
-}
-
-.tw {
-  overflow-x: auto;
-  margin-top: 8px
-}
-
-table {
-  border-collapse: separate;
-  border-spacing: 2px;
-  font-size: 13.5px;
-  width: 100%
-}
-
-th {
-  font-weight: 500;
-  color: var(--ink2);
-  text-align: right;
-  padding: 4px 6px;
-  font-size: 12.5px;
-  vertical-align: bottom
-}
-
-th:first-child,
-td.l,
-th.l {
-  text-align: left
-}
-
-td {
-  padding: 5px 6px;
-  text-align: right;
-  font-variant-numeric: tabular-nums
-}
-
-tbody th {
-  color: var(--ink);
-  font-size: 13.5px;
-  min-width: 130px
-}
-
-.h td.c {
-  background: color-mix(in oklab, var(--heat) var(--p), var(--s));
-  border-radius: 3px;
-  min-width: 42px;
-  text-align: center
-}
-
-.h td.hi {
-  color: #fff
-}
-
-.h td.c:hover {
-  outline: 2px solid var(--ink)
-}
-
-.few {
-  color: var(--ink2);
-  font-style: italic
-}
-
-table.t {
-  border-spacing: 0
-}
-
-table.t td,
-table.t th {
-  border-bottom: 1px solid var(--grid)
-}
-
-details {
-  margin-top: 10px;
-  font-size: 14px
-}
-
-summary {
-  cursor: pointer;
-  color: var(--ink2)
-}
-
-details .tw {
-  max-height: 420px;
-  overflow: auto
-}
-
-.sm {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 18px 20px;
-  margin-top: 10px
-}
-
-.sm h4 {
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0
-}
-
-.lg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  font-size: 13.5px;
-  margin: 8px 0
-}
-
-.lg span::before {
-  content: "";
-  display: inline-block;
-  width: 14px;
-  height: 10px;
-  border-radius: 2px;
-  margin-right: 6px;
-  background: var(--k)
-}
-
-svg {
-  display: block;
-  width: 100%;
-  overflow: visible
-}
-
-svg text {
-  fill: var(--ink2);
-  font-size: 12px;
-  font-family: inherit
-}
-
-svg text.v {
-  fill: var(--ink)
-}
-
-.gb {
-  display: grid;
-  gap: 2px
-}
-
-.gb i {
-  height: 9px
-}
-
-.gb .tr {
-  font-size: 12px;
-  line-height: 11px
-}
-
-#tip {
-  position: fixed;
-  z-index: 9;
-  pointer-events: none;
-  background: var(--s);
-  color: var(--ink);
-  border: 1px solid var(--base);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 13px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
-  max-width: 290px;
-  white-space: pre-line;
-  display: none
-}
-
-#tip b {
-  display: block
-}
-
-.vz {
-  color: var(--ink2);
-  padding: 18px 0
-}
-
-th button {
-  border: 0;
-  background: none;
-  padding: 0;
-  min-height: 0;
-  font-size: 12.5px;
-  color: var(--ink2)
-}
-
-ol.ris {
-  padding-left: 22px;
-  max-width: 85ch
-}
-
-ol.ris li {
-  margin: 0 0 12px
-}
-
-.ip {
-  display: block;
-  color: var(--ink2)
-}
-
-@media(max-width:800px) {
-  .g2 {
-    grid-template-columns: minmax(0, 1fr)
-  }
-
-  .kp {
-    grid-template-columns: 1fr 1fr
-  }
-
-  #bar {
-    position: static
-  }
-
-  h1 {
-    font-size: 24px
-  }
-
-  .k {
-    padding: 14px 12px
-  }
-}
-
-@media print {
-  #bar {
-    position: static
-  }
-}
-
-.gx {
-  display: grid;
-  grid-template-columns: minmax(0, 2.3fr) minmax(250px, 1fr);
-  gap: 18px;
-  margin-top: 10px
-}
-
-.gc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: end;
-  margin-top: 10px
-}
-
-.gc label {
-  font-size: 12.5px;
-  color: var(--ink2);
-  display: grid;
-  gap: 2px
-}
-
-.gc input[type=range] {
-  width: min(340px, 60vw);
-  padding: 0;
-  accent-color: var(--c1)
-}
-
-#gt {
-  font-size: 22px;
-  font-weight: 600
-}
-
-#gm {
-  border: 1px solid var(--grid);
-  border-radius: 8px;
-  overflow: hidden;
-  position: relative
-}
-
-#gm svg {
-  overflow: hidden;
-  touch-action: pan-y
-}
-
-.nd {
-  cursor: pointer
-}
-
-.nd circle {
-  transition: r .6s, opacity .4s
-}
-
-.ed {
-  transition: stroke-width .6s, opacity .4s
-}
-
-svg text.nl {
-  fill: var(--ink);
-  font-size: 12px;
-  paint-order: stroke;
-  stroke: var(--s);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  pointer-events: none
-}
-
-.g3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 10px
-}
-
-.g3 h4 {
-  font-size: 14px;
-  margin: 0
-}
-
-.lk {
-  border: 0;
-  background: none;
-  padding: 0;
-  min-height: 0;
-  color: var(--c1);
-  text-align: left;
-  font-size: 13.5px
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-  .nd circle,
-  .ed {
-    transition: none
-  }
-}
-
-@media(max-width:800px) {
-
-  .gx,
-  .g3 {
-    grid-template-columns: minmax(0, 1fr)
-  }
-}
-
-[hidden] {
-  display: none !important
-}
-
-:root {
-  --link: #1b64be
-}
-
-@media(prefers-color-scheme:dark) {
-  :root {
-    --link: #6aabf1
-  }
-}
-
-a,
-.lk {
-  color: var(--link) !important
-}
-
-.skip {
-  position: absolute;
-  left: -9999px
-}
-
-.skip:focus {
-  left: 12px;
-  top: 8px;
-  z-index: 20;
-  background: var(--s);
-  padding: 8px 12px;
-  border-radius: 6px
-}
-
-#main:focus,
-section:focus {
-  outline: none
-}
-
-header {
-  padding: 22px 0 10px
-}
-
-header p {
-  margin: 0
-}
-
-h1 {
-  font-size: 24px
-}
-
-h2 {
-  font-size: 22px
-}
-
-h2.sub {
-  font-size: 19px;
-  margin-top: 34px
-}
-
-section {
-  padding: 22px 0 40px
-}
-
-#bar {
-  padding: 0 0 10px;
-  background: var(--page)
-}
-
-.tabs {
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--base);
-  margin-bottom: 10px;
-  overflow-x: auto;
-  scrollbar-width: none
-}
-
-.tabs button {
-  border: 0;
-  border-bottom: 3px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--ink2);
-  min-height: 44px;
-  padding: 8px 14px;
-  white-space: nowrap;
-  flex: none;
-  font-size: 15px
-}
-
-.tabs button:hover {
-  color: var(--ink);
-  background: var(--band)
-}
-
-.tabs button[aria-selected=true] {
-  color: var(--ink);
-  font-weight: 600;
-  border-bottom-color: var(--c1)
-}
-
-.tabs button:focus-visible {
-  outline-offset: -3px
-}
-
-#fb {
-  display: none
-}
-
-#stato {
-  align-self: center;
-  color: var(--ink2);
-  font-size: 13px;
-  margin: 0;
-  flex: 1 1 220px;
-  line-height: 1.35
-}
-
-.f select.on {
-  border-color: var(--c1);
-  box-shadow: inset 0 0 0 1px var(--c1)
-}
-
-select:disabled {
-  opacity: .5
-}
-
-.gs {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 14px;
-  align-items: start
-}
-
-.gs .k {
-  margin: 0 0 14px
-}
-
-.g2 {
-  align-items: start
-}
-
-.kp .k:first-child b {
-  font-size: 30px
-}
-
-.kp {
-  grid-template-columns: repeat(4, 1fr)
-}
-
-.kp small {
-  color: var(--ink2);
-  font-size: 12.5px
-}
-
-ol.ris li {
-  margin: 0 0 16px
-}
-
-ol.ris strong {
-  display: block
-}
-
-ol.ris a {
-  display: inline-block;
-  padding: 3px 0;
-  font-size: 14px
-}
-
-.lk,
-th button {
-  min-height: 24px !important
-}
-
-summary {
-  padding: 4px 0
-}
-
-.h td.c {
-  color: #000
-}
-
-.h td.hi {
-  color: #fff
-}
-
-@media(prefers-color-scheme:dark) {
-  .h td.c {
-    color: #fff
-  }
-}
-
-@media(max-width:800px) {
-  #bar {
-    position: sticky
-  }
-
-  .gs {
-    grid-template-columns: minmax(0, 1fr)
-  }
-
-  .kp {
-    grid-template-columns: 1fr 1fr
-  }
-
-  #fb {
-    display: block;
-    width: 100%
-  }
-
-  #ff {
-    display: none;
-    margin-top: 10px
-  }
-
-  #ff.open {
-    display: flex;
-    max-height: 60vh;
-    overflow: auto
-  }
-
-  #fa {
-    width: 100%
-  }
-
-  h1 {
-    font-size: 21px
-  }
-
-  .tabs button {
-    padding: 8px 11px
-  }
-}
-
-@media print {
-  #bar {
-    display: none
-  }
-}
-
-:root {
-  --mut: #949494
-}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-padding-top: var(--sp, 110px) }
+body { margin: 0; background: var(--carta); color: var(--ink); font: 16px/1.5 var(--testo) }
+.w { max-width: 1240px; margin: 0 auto; padding: 0 28px }
+
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance }
+h1 { font-size: 34px }
+h2 { font-size: 26px }
+h3 { font-size: 19px }
+h4 { font-size: 16px }
+p { margin: 4px 0 0; max-width: 72ch }
+.m { color: var(--ink2); font-size: 14.5px }
+a, .lk { color: var(--link) }
+a { text-underline-offset: 3px }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px }
+#main:focus, section:focus { outline: none }
+.skip { position: absolute; left: -9999px }
+.skip:focus { left: 12px; top: 8px; z-index: 20; background: var(--carta); padding: 8px 12px }
+
+/* testata, schede e filtri */
+.avviso { background: var(--mele); color: #1f1500; padding: 8px 0; font-size: 15px }
+.avviso p { margin: 0; max-width: none }
+header.w { padding-top: 36px; padding-bottom: 20px }
+header p { font-size: 17px; max-width: 66ch; margin-top: 8px }
+#bar { position: sticky; top: 0; z-index: 5; background: var(--carta); border-bottom: 1px solid var(--linea) }
+.tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none }
+.tabs button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; padding: 0; min-height: 44px; font-size: 17px; color: var(--ink2); white-space: nowrap; flex: none }
+.tabs button:hover { color: var(--ink) }
+.tabs button[aria-selected=true] { color: var(--ink); font-weight: 600; border-color: var(--ink) }
+.tabs button:focus-visible { outline-offset: -3px }
+.f { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; padding: 6px 0 12px; font-size: 16px; color: var(--ink2) }
+.f label { display: inline-flex; align-items: baseline; gap: 8px }
+.f select { border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; padding: 2px 0; min-height: 32px; background: none; color: var(--ink); font-weight: 600 }
+#ft, #fa { width: 172px }
+#fs { width: 136px }
+.f select.on { color: var(--link); border-color: var(--link) }
+#stato { margin-left: auto; font-size: 14.5px }
+#fr { border: 0; background: none; padding: 0 4px; color: var(--link); text-decoration: underline; text-underline-offset: 3px }
+#fb { display: none }
+
+button, select, input { font: inherit; color: inherit; max-width: 100% }
+button, select { min-height: 36px; border: 1px solid var(--base); border-radius: 3px; background: var(--carta); padding: 4px 10px }
+button { cursor: pointer }
+button:hover { border-color: var(--ink) }
+:disabled { opacity: .45; cursor: default }
+.lk { border: 0; background: none; padding: 0; min-height: 24px; text-align: left; font-size: 15px }
+.lk:hover { text-decoration: underline }
+
+/* contenuto: niente riquadri, a separare è lo spazio */
+section { padding: 32px 0 72px }
+.k { margin-top: 52px; min-width: 0 }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 56px; margin-top: 52px }
+.g2 > .k { margin-top: 0 }
+.g2.vicini { margin-top: 20px; gap: 24px 56px }
+
+/* sintesi */
+#anno { margin-top: 12px }
+.gs { display: grid; grid-template-columns: 270px 1fr; gap: 64px; margin-top: 48px }
+.num { margin: 12px 0 32px }
+.num div { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0 }
+.num dt { color: var(--ink2) }
+.num dd { margin: 0; font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums }
+.ris { list-style: none; margin: 16px 0 0; padding: 0; columns: 2; column-gap: 56px }
+.ris li { break-inside: avoid; margin-bottom: 30px }
+.ris strong { display: block; font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 4px }
+.ris a { font-size: 15px }
+.ip { color: var(--ink2) }
+.ris .ip, .ris a { display: block; margin-top: 4px }
+.num small { display: block; font-size: 14px }
+
+/* piccoli grafici affiancati */
+.sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 28px 40px; margin-top: 16px }
+.sm h4 { margin-bottom: 4px }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 16px }
+h2.sub { margin-top: 80px }
+
+.k > h4 { margin-top: 28px }
+
+/* tabelle e barre */
+.tw { overflow-x: auto; margin-top: 12px }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 15px }
+th { font-weight: 400; color: var(--ink2); text-align: right; padding: 5px 8px; font-size: 14px; vertical-align: bottom }
+td { padding: 7px 8px; text-align: right; font-variant-numeric: tabular-nums }
+th:first-child, td.l, th.l { text-align: left }
+th:first-child, td:first-child { padding-left: 0 }
+tbody th { color: var(--ink); font-size: 15px; min-width: 130px }
+table.t tbody tr:hover > * { background: var(--fondo) }
+table.h { border-spacing: 1px }
+.h thead th { text-align: center }
+.h thead th:first-child { text-align: left }
+.h td.c { background: color-mix(in oklab, var(--heat) calc(var(--p) * var(--fino)), var(--carta)); min-width: 42px; text-align: center }
+.h td.c:hover { outline: 2px solid var(--ink) }
+.br { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; padding: 4px 0; font-size: 15px }
+.tr { display: flex; align-items: center; gap: 8px; min-width: 0 }
+.tr i { height: 18px; background: var(--barra); min-width: 1px; flex: none }
+/* barre a gruppi: i tre periodi */
+.gb { display: grid; gap: 2px }
+.gb i { height: 9px }
+.gb .tr { font-size: 14px; line-height: 1.2 }
+#top .br { grid-template-columns: 230px 1fr }
+details { margin-top: 12px; font-size: 15px }
+summary { cursor: pointer; color: var(--ink2); padding: 4px 0 }
+details .tw { max-height: 420px; overflow: auto }
+.vz { color: var(--ink2); padding: 20px 0 }
+
+/* grafici */
+svg { display: block; width: 100%; overflow: visible }
+svg text { fill: var(--ink2); font: 13px var(--testo) }
+svg text.v { fill: var(--ink) }
+svg text.g { fill: var(--ink); font-size: 19px; font-weight: 600 }
+#tip { position: fixed; z-index: 9; pointer-events: none; display: none; background: var(--ink); color: var(--carta); padding: 8px 12px; font-size: 14px; max-width: 290px; white-space: pre-line }
+#tip b { display: block; font-weight: 600 }
+.lg { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; margin: 8px 0 }
+.lg span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--k) }
+
+/* mappa dei collegamenti */
+.gc { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-top: 16px }
+.gc label { display: grid; gap: 2px; font-size: 14px; color: var(--ink2) }
+.gc label > * { color: var(--ink) }
+.gc input[type=range] { width: min(280px, 60vw); height: 36px; margin: 0; accent-color: var(--ink) }
+.gx { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; margin-top: 16px }
+.gx h3 { margin-top: 20px }
+#gt { font-size: 26px; font-weight: 600; line-height: 1.2 }
+#gm { background: var(--fondo); overflow: hidden }
+#gm svg { overflow: hidden; touch-action: pan-y }
+.nd { cursor: pointer }
+.nd circle { transition: r .6s, opacity .4s }
+.ed { transition: stroke-width .6s, opacity .4s }
+svg text.nl { fill: var(--ink); paint-order: stroke; stroke: var(--fondo); stroke-width: 3px; stroke-linejoin: round; pointer-events: none }
+#g3 svg { background: var(--fondo); margin-top: 8px }
+
+@media (max-width: 1000px) {
+  .gs { grid-template-columns: 1fr; gap: 40px }
+  .gx { grid-template-columns: minmax(0, 1fr) }
+  .g3 { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 760px) {
+  .w { padding: 0 18px }
+  h1 { font-size: 27px }
+  h2 { font-size: 23px }
+  header.w { padding-top: 24px }
+  header p { font-size: 16px }
+  .tabs { gap: 22px }
+  .g2 { grid-template-columns: minmax(0, 1fr) }
+  .ris { columns: 1 }
+  .br, #top .br { grid-template-columns: 116px 1fr }
+  #fb { display: block; width: 100%; margin: 6px 0 10px }
+  #ff { display: none }
+  #ff.open { display: flex; max-height: 55vh; overflow: auto }
+  #stato { margin-left: 0; width: 100% }
+}
+@media (prefers-reduced-motion: reduce) { .nd circle, .ed { transition: none } }
+@media print { #bar { display: none } }
 
 </style></head><body>
-<a class="skip" href="#main">Vai al contenuto</a><header class="w"><p class="k"><strong>Dati inventati.</strong> Attività, utenti e recensioni di questa pagina non esistono: mostrano come funziona la dashboard. I risultati reali sono nel README.</p><h1>Bolzano: cosa si visita, quando e come cambia</h1>
-<p>Analisi delle recensioni TripAdvisor di <span id="hA"></span> attrazioni. Ogni recensione vale come una <strong>visita recensita</strong>: è una stima, non un conteggio dei turisti.</p></header>
+<a class="skip" href="#main">Vai al contenuto</a><div class="avviso"><p class="w"><strong>Dati inventati.</strong> Attività, utenti e recensioni di questa pagina non esistono. I risultati reali sono nel README.</p></div>
+<header class="w"><h1>Bolzano</h1>
+<p>Cosa si visita, quando e come è cambiato, nelle recensioni TripAdvisor di <span id="hA"></span> attrazioni, 2012-2025. Ogni recensione vale come una visita recensita: è una stima, non un conteggio dei turisti.</p></header>
 <div id="bar">
 <div class="w">
 <div class="tabs" role="tablist" aria-label="Schede della dashboard">
@@ -827,31 +220,34 @@ summary {
 <button type="button" role="tab" id="t-dati" aria-controls="p-dati" aria-selected="false" tabindex="-1">Dati e limiti</button></div>
 <button type="button" id="fb" aria-expanded="false" aria-controls="ff">Filtri</button>
 <div class="f" id="ff">
-<label>Dal<select id="f0"></select></label>
-<label>Al<select id="f1"></select></label>
-<label>Stagione<select id="fs"><option value="">Tutte</option><option value="0">Inverno (dic-feb)</option><option value="1">Primavera (mar-mag)</option><option value="2">Estate (giu-ago)</option><option value="3">Autunno (set-nov)</option></select></label>
-<label>Tipo di visita<select id="ft"></select></label>
-<label>Attrazione<select id="fa"></select></label>
-<button id="fr" type="button">Azzera filtri</button><span id="stato" aria-live="polite"></span></div></div></div>
+<label>Mostra<select id="ft"></select></label>
+<label>per<select id="fa"></select></label>
+<label>da<select id="f0"></select></label>
+<label>a<select id="f1"></select></label>
+<label>in<select id="fs"><option value="">tutte le stagioni</option><option value="0">inverno (dic-feb)</option><option value="1">primavera (mar-mag)</option><option value="2">estate (giu-ago)</option><option value="3">autunno (set-nov)</option></select></label>
+<button id="fr" type="button">Azzera</button><span id="stato" aria-live="polite"></span></div></div></div>
 <main class="w" id="main" tabindex="-1">
 <section role="tabpanel" id="p-sintesi" aria-labelledby="t-sintesi" tabindex="-1" hidden>
-<h2>Sintesi</h2><p class="m">I numeri principali e cosa raccontano.</p>
-<div class="kp" id="kp"></div>
+<h2>Un anno a Bolzano, in italiano e nelle altre lingue</h2><p class="m">Quota di visite recensite in ciascun mese, secondo la lingua della recensione.</p>
+<div class="lg" id="grandeT"></div>
+<div id="grande"></div>
 <div class="gs">
-<div class="k">
-<h3>Risultati principali</h3><p class="m">Calcolati su tutti i dati: non cambiano con i filtri.</p>
-<ol class="ris"><li><strong>Anno con più recensioni.</strong>2016, con 277 visite recensite.<br><a href="#anni" data-tab="anni">Vedi il trend annuale</a></li>
-<li><strong>Voto medio.</strong>4,32 su 5.<br><a href="#cosa" data-tab="cosa">Confronta i tipi di visita</a></li></ol></div>
 <div>
-<div class="k">
-<h3>Visite recensite per anno</h3><p class="m">Totale annuo, 2012-2025. In grigio il periodo Covid.</p>
+<h3>In numeri</h3>
+<dl class="num" id="kp"></dl>
+<h4>Visite recensite per anno</h4>
 <div id="an0"></div></div>
+<div>
+<h3>Cosa si vede nei dati</h3><p class="m">Su tutte le recensioni, qualunque sia il filtro.</p>
+<ul class="ris"><li><strong>Anno con più recensioni</strong>2016, con 277 visite recensite.<a href="#anni" data-tab="anni">Vedi il trend annuale</a></li>
+<li><strong>Voto medio</strong>4,32 su 5.<a href="#cosa" data-tab="cosa">Confronta i tipi di visita</a></li></ul></div></div>
+<div class="g2">
 <div class="k">
 <h3>Visite recensite per mese</h3><p class="m">Quota di ciascun mese, 2012-2025.</p>
 <div id="ms0"></div></div>
 <div class="k">
 <h3>Tipi di visita</h3><p class="m">Quota di ciascun tipo nella selezione.</p>
-<div id="tq0"></div></div></div></div></section>
+<div id="tq0"></div></div></div></section>
 <section role="tabpanel" id="p-cosa" aria-labelledby="t-cosa" tabindex="-1" hidden>
 <h2>Cosa si visita e chi lo visita</h2><p class="m">Le attrazioni, i tipi di visita e il profilo di chi recensisce.</p>
 <div class="k">
@@ -939,7 +335,7 @@ summary {
 <div id="gd"></div></div></div></div>
 <div class="k">
 <h3>Gruppi di strutture visitate insieme</h3><p class="m">Le strutture di un gruppo hanno tra loro più visitatori in comune di quanto ci si aspetti. Il gruppo è calcolato su tutto il 2012-2025 e non cambia con il periodo scelto. Le altre 0 strutture non hanno un gruppo: i dati sono pochi, oppure la struttura si lega a entrambi.</p>
-<div class="g2" id="gg" style="margin:12px 0"></div><h4>Chi unisce i due gruppi</h4>
+<div class="g2 vicini" id="gg"></div><h4>Chi unisce i due gruppi</h4>
 <div class="tw" id="gu"></div></div>
 <div class="k">
 <h3>Prima, durante e dopo il Covid</h3><p class="m">La stessa mappa nei tre periodi, con i 60 collegamenti più forti di ciascuno.</p>
@@ -958,14 +354,14 @@ summary {
 <div class="tw" id="gh"></div></div></section>
 <section role="tabpanel" id="p-dati" aria-labelledby="t-dati" tabindex="-1" hidden>
 <h2>Dati e limiti</h2>
-<div class="k"><ul>
+<ul>
 <li><strong>Totali.</strong> Le recensioni raccolte sono 1.789. Ne sono contate 1.757, perché le copie valgono una volta sola: 12 sono ripetute nella stessa attività, 20 compaiono anche sulla pagina di un'altra attività.</li>
 <li><strong>Periodo.</strong> Trend e stagionalità usano 1.757 recensioni. Restano fuori 0 senza mese di visita e 0 di anni troppo scarsi o parziali.</li>
 <li><strong>Raccolta incompleta.</strong> Per alcune attività sono state raccolte meno recensioni di quelle dichiarate da TripAdvisor, quindi il loro peso è sottostimato. Il confronto è nella tabella delle attività.</li>
 <li><strong>Tipo di viaggio.</strong> Manca nel 26% delle recensioni e la voce «famiglia» non compare mai.</li>
 <li><strong>Sentiment.</strong> È assegnato da un modello che conosce solo l'italiano. Per questo le percentuali escludono 329 recensioni in altre lingue o senza lingua indicata. Può sbagliare sulla singola recensione.</li>
 <li><strong>Privacy.</strong> Questa versione non contiene testi, titoli, date di pubblicazione, nomi utente o località. Per ogni recensione restano attività, mese della visita, voto, sentiment, tipo di viaggio e lingua.</li>
-</ul></div></section></main>
+</ul></section></main>
 <div id="tip" role="tooltip"></div>
 <script id="D" type="application/json">{"T":["Musei","Piazze e vie","Luoghi di culto","Patrimonio storico","Funivie e trasporti","Natura e montagna","Enogastronomia e locali","Eventi e cultura","Tour ed esperienze","Shopping","Sport e benessere","Altro"],"A":[["Attività Senza Recensioni",11,"Altro",4.4,1000,0],["Castel Finto",3,"Patrimonio storico",4.1,1000,132],["Chiesa di San Campione",2,"Luoghi di culto",3.9,1000,121],["Fontana di Prova",3,"Patrimonio storico",3.8,1000,150],["Funivia Fittizia",4,"Funivie e trasporti",3.5,1000,147],["Galleria delle Bozze",0,"Musei",3.8,1000,144],["Mercatino Immaginario",9,"Shopping",4.5,1000,124],["Museo del Dato Mancante",0,"Musei",3.6,1000,132],["Museo delle Ipotesi",0,"Musei",4.8,1000,127],["Operatore Tour Inventato",8,"Tour ed esperienze",3.5,1000,20],["Osteria del Test",6,"Enogastronomia e locali",4.5,1000,64],["Parco Segnaposto",5,"Natura e montagna",4.3,1000,138],["Piazza del Collaudo",1,"Piazze e vie",4.6,1000,120],["Piazza Esempio",1,"Piazze e vie",4.5,1000,120],["Piscina Dimostrativa",10,"Sport e benessere",3.8,1000,53],["Teatro Simulato",7,"Eventi e cultura",4.3,1000,49],["Tour Inventato in Auto",8,"Tour ed esperienze",3.8,1000,20],["Via dei Prototipi",1,"Piazze e vie",3.5,1000,128]],"R":[[1,2012,1,3,1,0,0],[1,2012,5,4,2,0,0],[1,2012,8,2,0,3,0],[1,2012,12,4,2,2,0],[1,2013,7,5,2,0,0],[1,2013,7,5,2,1,1],[1,2013,9,3,1,3,0],[1,2013,12,2,0,2,0],[1,2013,12,5,2,2,0],[1,2014,1,4,2,2,0],[1,2014,3,5,2,0,1],[1,2014,3,5,2,3,0],[1,2014,8,5,2,2,0],[1,2014,10,4,2,0,0],[1,2014,11,4,2,1,2],[1,2014,12,5,2,0,0],[1,2015,1,5,2,2,0],[1,2015,2,5,2,3,0],[1,2015,5,5,2,2,0],[1,2015,6,4,2,1,0],[1,2015,7,4,2,1,0],[1,2015,7,5,2,1,0],[1,2015,8,4,2,0,0],[1,2015,8,5,2,3,0],[1,2015,9,5,2,0,0],[1,2015,10,4,2,1,0],[1,2015,12,5,2,1,0],[1,2016,1,3,1,1,0],[1,2016,4,5,2,0,1],[1,2016,4,5,2,2,0],[1,2016,4,5,2,3,0],[1,2016,4,5,2,3,0],[1,2016,5,5,2,2,0],[1,2016,6,5,2,1,2],[1,2016,6,5,2,2,0],[1,2016,7,4,2,3,0],[1,2016,7,5,2,0,0],[1,2016,7,5,2,2,0],[1,2016,7,5,2,2,0],[1,2016,8,5,2,0,2],[1,2016,9,3,1,1,2],[1,2016,9,5,2,1,0],[1,2016,10,5,2,1,0],[1,2016,10,5,2,2,1],[1,2016,10,5,2,3,0],[1,2016,11,3,1,1,0],[1,2016,11,5,2,2,0],[1,2016,12,4,2,0,0],[1,2016,12,4,2,2,0],[1,2016,12,5,2,0,0],[1,2016,12,5,2,2,0],[1,2016,12,5,2,2,0],[1,2017,1,2,0,0,0],[1,2017,1,5,2,0,2],[1,2017,4,5,2,1,0],[1,2017,5,4,2,3,1],[1,2017,6,4,2,0,0],[1,2017,6,4,2,1,0],[1,2017,6,5,2,0,0],[1,2017,6,5,2,2,0],[1,2017,6,5,2,3,0],[1,2017,7,4,2,0,0],[1,2017,7,4,2,2,0],[1,2017,7,5,2,2,0],[1,2017,8,2,0,1,0],[1,2017,11,4,2,0,0],[1,2017,12,4,2,3,2],[1,2017,12,5,2,3,0],[1,2018,1,3,1,0,0],[1,2018,1,5,2,3,0],[1,2018,2,4,2,0,0],[1,2018,3,2,0,0,0],[1,2018,3,4,2,0,0],[1,2018,4,4,2,0,0],[1,2018,5,4,2,0,0],[1,2018,6,5,2,0,0],[1,2018,6,5,2,3,0],[1,2018,7,3,1,3,0],[1,2018,7,4,2,1,1],[1,2018,7,4,2,2,0],[1,2018,7,5,2,1,0],[1,2018,8,2,0,2,1],[1,2018,8,5,2,0,0],[1,2018,9,1,0,1,2],[1,2018,9,4,2,1,0],[1,2018,11,3,1,2,0],[1,2018,11,5,2,0,1],[1,2018,11,5,2,3,0],[1,2018,12,3,1,0,0],[1,2018,12,4,2,2,2],[1,2018,12,5,2,0,0],[1,2018,12,5,2,0,2],[1,2018,12,5,2,2,0],[1,2018,12,5,2,2,0],[1,2019,3,5,2,3,0],[1,2019,4,4,2,3,0],[1,2019,5,4,2,3,0],[1,2019,5,5,2,0,0],[1,2019,5,5,2,2,0],[1,2019,6,5,2,1,0],[1,2019,8,4,2,2,0],[1,2019,8,4,2,2,0],[1,2019,8,4,2,3,0],[1,2019,8,5,2,0,0],[1,2019,8,5,2,1,0],[1,2019,11,4,2,3,1],[1,2019,12,3,1,1,0],[1,2019,12,5,2,1,0],[1,2019,12,5,2,2,0],[1,2019,12,5,2,3,0],[1,2020,1,5,2,3,0],[1,2020,6,4,2,1,0],[1,2020,7,5,2,0,0],[1,2020,7,5,2,2,0],[1,2020,8,4,2,0,0],[1,2021,6,5,2,1,0],[1,2021,10,3,1,0,2],[1,2021,11,5,2,0,0],[1,2021,12,3,1,1,0],[1,2022,2,5,2,3,2],[1,2022,3,5,2,3,2],[1,2022,4,5,2,3,0],[1,2022,9,5,2,2,0],[1,2023,7,4,2,0,2],[1,2023,8,5,2,3,0],[1,2023,11,5,2,3,0],[1,2024,6,4,2,1,1],[1,2024,7,4,2,3,0],[1,2024,8,4,2,1,0],[1,2024,11,3,1,2,0],[1,2024,11,5,2,1,0],[1,2025,8,5,2,0,0],[2,2012,10,5,2,0,0],[2,2013,7,4,2,3,0],[2,2013,9,3,1,0,0],[2,2013,9,5,2,2,0],[2,2013,11,3,1,0,0],[2,2013,12,5,2,0,0],[2,2014,1,4,2,2,2],[2,2014,5,1,0,2,0],[2,2014,5,4,2,2,0],[2,2014,7,4,2,2,2],[2,2014,7,5,2,2,1],[2,2014,9,2,0,1,0],[2,2014,11,4,2,2,0],[2,2014,11,5,2,2,0],[2,2014,12,4,2,0,0],[2,2015,1,4,2,2,0],[2,2015,2,3,1,3,0],[2,2015,2,4,2,0,0],[2,2015,6,4,2,0,0],[2,2015,8,4,2,1,0],[2,2015,9,4,2,0,0],[2,2015,9,5,2,0,0],[2,2015,9,5,2,1,0],[2,2015,12,3,1,1,0],[2,2016,1,1,0,1,0],[2,2016,1,1,0,1,2],[2,2016,1,5,2,1,0],[2,2016,1,5,2,1,0],[2,2016,3,5,2,3,0],[2,2016,4,3,1,2,0],[2,2016,6,4,2,2,0],[2,2016,7,4,2,0,0],[2,2016,7,5,2,0,0],[2,2016,7,5,2,0,1],[2,2016,7,5,2,0,2],[2,2016,7,5,2,2,0],[2,2016,7,5,2,2,0],[2,2016,7,5,2,2,0],[2,2016,8,2,0,0,0],[2,2016,8,5,2,0,0],[2,2016,9,4,2,2,0],[2,2016,9,4,2,2,0],[2,2016,10,5,2,0,0],[2,2016,10,5,2,3,0],[2,2016,11,4,2,0,0],[2,2016,11,5,2,0,0],[2,2016,12,5,2,0,0],[2,2016,12,5,2,3,1],[2,2017,1,4,2,0,0],[2,2017,5,3,1,2,0],[2,2017,6,5,2,3,0],[2,2017,7,5,2,2,0],[2,2017,7,5,2,3,0],[2,2017,8,3,1,0,2],[2,2017,8,4,2,1,0],[2,2017,8,5,2,0,0],[2,2017,8,5,2,1,0],[2,2017,9,5,2,2,0],[2,2017,9,5,2,2,0],[2,2017,11,5,2,3,1],[2,2017,12,1,0,1,0],[2,2017,12,3,1,3,0],[2,2017,12,5,2,0,0],[2,2018,2,4,2,1,0],[2,2018,2,5,2,1,0],[2,2018,4,4,2,3,0],[2,2018,5,5,2,1,0],[2,2018,6,4,2,2,0],[2,2018,7,4,2,1,0],[2,2018,7,5,2,0,0],[2,2018,7,5,2,2,2],[2,2018,8,1,0,0,0],[2,2018,8,4,2,3,0],[2,2018,9,4,2,2,0],[2,2018,11,3,1,0,0],[2,2018,11,4,2,3,0],[2,2018,11,4,2,3,0],[2,2018,12,3,1,3,0],[2,2018,12,4,2,1,0],[2,2018,12,5,2,1,0],[2,2018,12,5,2,1,2],[2,2019,3,4,2,3,0],[2,2019,4,4,2,0,0],[2,2019,4,5,2,0,0],[2,2019,4,5,2,3,0],[2,2019,5,3,1,2,0],[2,2019,6,4,2,3,0],[2,2019,8,4,2,2,0],[2,2019,8,5,2,1,0],[2,2019,8,5,2,3,0],[2,2019,9,5,2,1,0],[2,2019,9,5,2,2,0],[2,2019,10,5,2,0,1],[2,2019,10,5,2,1,0],[2,2019,10,5,2,1,1],[2,2019,12,4,2,1,0],[2,2019,12,5,2,0,1],[2,2019,12,5,2,1,0],[2,2020,1,2,0,0,0],[2,2020,5,4,2,1,0],[2,2020,8,5,2,3,0],[2,2021,10,4,2,3,0],[2,2021,12,4,2,2,0],[2,2021,12,5,2,3,0],[2,2022,11,5,2,1,0],[2,2022,12,4,2,0,0],[2,2022,12,5,2,0,0],[2,2022,12,5,2,0,1],[2,2023,6,5,2,1,0],[2,2023,7,5,2,3,0],[2,2023,9,5,2,2,0],[2,2023,10,5,2,0,2],[2,2024,4,5,2,3,0],[2,2024,6,5,2,2,0],[2,2024,7,5,2,3,0],[2,2024,8,4,2,3,0],[2,2024,12,4,2,0,1],[2,2025,5,5,2,2,2],[2,2025,9,5,2,3,0],[2,2025,12,1,0,2,0],[2,2025,12,3,1,0,0],[3,2012,10,4,2,3,0],[3,2012,10,5,2,2,0],[3,2012,12,4,2,2,0],[3,2013,7,5,2,2,0],[3,2013,8,5,2,3,0],[3,2013,9,4,2,1,0],[3,2013,9,5,2,2,2],[3,2013,10,5,2,3,0],[3,2013,12,2,0,3,1],[3,2014,1,5,2,3,2],[3,2014,2,5,2,1,0],[3,2014,2,5,2,3,0],[3,2014,3,5,2,0,0],[3,2014,5,5,2,1,0],[3,2014,7,5,2,2,0],[3,2014,8,5,2,2,0],[3,2014,9,3,1,0,0],[3,2014,9,3,1,1,0],[3,2014,10,4,2,1,0],[3,2014,11,5,2,2,0],[3,2014,12,4,2,3,1],[3,2015,2,2,0,0,1],[3,2015,5,3,1,1,0],[3,2015,8,3,1,0,2],[3,2015,8,5,2,3,2],[3,2015,10,4,2,3,0],[3,2015,11,4,2,2,0],[3,2015,12,1,0,0,0],[3,2015,12,4,2,1,0],[3,2015,12,5,2,2,1],[3,2016,1,4,2,1,0],[3,2016,1,5,2,0,0],[3,2016,2,4,2,2,2],[3,2016,2,5,2,3,0],[3,2016,2,5,2,3,0],[3,2016,3,5,2,1,0],[3,2016,4,5,2,1,0],[3,2016,4,5,2,2,0],[3,2016,7,4,2,3,0],[3,2016,7,5,2,0,0],[3,2016,7,5,2,2,0],[3,2016,8,4,2,0,0],[3,2016,8,5,2,0,0],[3,2016,10,2,0,3,0],[3,2016,10,3,1,0,0],[3,2016,10,5,2,0,0],[3,2016,10,5,2,0,0],[3,2016,10,5,2,2,0],[3,2016,10,5,2,3,0],[3,2016,11,4,2,2,0],[3,2016,11,4,2,3,0],[3,2016,11,5,2,1,0],[3,2016,12,4,2,0,0],[3,2017,1,4,2,3,1],[3,2017,1,5,2,3,0],[3,2017,3,3,1,1,2],[3,2017,4,5,2,2,1],[3,2017,5,2,0,1,0],[3,2017,5,5,2,2,0],[3,2017,5,5,2,2,0],[3,2017,5,5,2,3,2],[3,2017,6,3,1,2,0],[3,2017,7,4,2,1,0],[3,2017,7,5,2,0,0],[3,2017,7,5,2,1,0],[3,2017,7,5,2,1,0],[3,2017,8,5,2,0,0],[3,2017,8,5,2,0,0],[3,2017,8,5,2,0,0],[3,2017,8,5,2,1,1],[3,2017,9,4,2,1,0],[3,2017,9,5,2,3,0],[3,2017,11,5,2,3,0],[3,2017,12,4,2,0,0],[3,2017,12,5,2,2,0],[3,2017,12,5,2,3,0],[3,2017,12,5,2,3,0],[3,2017,12,5,2,3,0],[3,2017,12,5,2,3,1],[3,2018,2,5,2,1,0],[3,2018,3,3,1,3,0],[3,2018,3,5,2,0,0],[3,2018,4,5,2,0,1],[3,2018,5,5,2,2,0],[3,2018,6,4,2,3,0],[3,2018,6,5,2,3,0],[3,2018,7,4,2,1,0],[3,2018,7,4,2,3,0],[3,2018,7,5,2,2,0],[3,2018,8,4,2,3,0],[3,2018,8,4,2,3,0],[3,2018,9,5,2,3,0],[3,2018,10,4,2,1,2],[3,2018,10,4,2,3,0],[3,2018,11,5,2,0,0],[3,2018,11,5,2,2,2],[3,2018,11,5,2,3,2],[3,2018,12,3,1,2,2],[3,2018,12,5,2,3,0],[3,2019,6,3,1,0,0],[3,2019,6,5,2,2,0],[3,2019,6,5,2,2,0],[3,2019,7,3,1,2,0],[3,2019,7,5,2,3,0],[3,2019,8,4,2,1,0],[3,2019,8,5,2,0,2],[3,2019,8,5,2,2,0],[3,2019,9,3,1,2,0],[3,2019,9,5,2,0,0],[3,2019,9,5,2,2,0],[3,2019,9,5,2,2,1],[3,2019,9,5,2,3,0],[3,2019,10,5,2,3,0],[3,2019,11,1,0,2,0],[3,2019,12,1,0,1,1],[3,2019,12,5,2,1,0],[3,2019,12,5,2,2,0],[3,2020,1,3,1,3,0],[3,2020,2,5,2,0,2],[3,2020,6,5,2,3,0],[3,2020,8,4,2,0,0],[3,2020,8,4,2,2,0],[3,2020,8,5,2,1,0],[3,2020,9,5,2,2,0],[3,2020,10,4,2,0,2],[3,2020,10,5,2,0,1],[3,2020,12,4,2,1,0],[3,2021,8,4,2,2,0],[3,2021,9,5,2,3,0],[3,2021,10,4,2,0,0],[3,2021,12,4,2,1,0],[3,2021,12,5,2,1,0],[3,2022,5,4,2,1,0],[3,2022,6,5,2,2,2],[3,2022,6,5,2,3,1],[3,2022,8,5,2,1,0],[3,2022,8,5,2,2,0],[3,2022,11,4,2,2,0],[3,2022,12,4,2,0,0],[3,2023,2,3,1,0,0],[3,2023,6,5,2,1,0],[3,2023,7,3,1,2,0],[3,2023,8,4,2,1,0],[3,2024,1,5,2,1,0],[3,2024,7,4,2,2,0],[3,2024,7,5,2,0,0],[3,2024,7,5,2,1,0],[3,2024,11,4,2,2,0],[3,2024,12,2,0,1,0],[3,2025,12,5,2,2,0],[4,2012,5,4,2,2,0],[4,2012,7,5,2,2,0],[4,2013,3,5,2,1,0],[4,2013,7,3,1,1,0],[4,2013,7,5,2,1,0],[4,2013,9,5,2,0,0],[4,2013,11,5,2,1,0],[4,2014,1,4,2,3,0],[4,2014,3,5,2,1,0],[4,2014,5,5,2,0,0],[4,2014,7,4,2,1,1],[4,2014,7,5,2,1,0],[4,2014,8,3,1,3,0],[4,2014,8,4,2,1,0],[4,2014,8,5,2,2,0],[4,2014,8,5,2,2,0],[4,2014,9,4,2,1,0],[4,2014,9,5,2,0,0],[4,2014,12,5,2,0,0],[4,2014,12,5,2,1,1],[4,2015,1,4,2,0,0],[4,2015,1,5,2,2,0],[4,2015,2,2,0,0,1],[4,2015,3,5,2,1,0],[4,2015,6,5,2,2,0],[4,2015,7,4,2,2,1],[4,2015,7,5,2,2,0],[4,2015,7,5,2,3,0],[4,2015,9,5,2,0,0],[4,2015,9,5,2,2,0],[4,2015,12,5,2,0,0],[4,2016,1,5,2,3,0],[4,2016,3,5,2,0,0],[4,2016,3,5,2,0,0],[4,2016,4,4,2,1,0],[4,2016,5,5,2,0,0],[4,2016,6,5,2,2,0],[4,2016,6,5,2,2,0],[4,2016,7,2,0,1,0],[4,2016,7,4,2,0,0],[4,2016,7,5,2,0,0],[4,2016,7,5,2,1,0],[4,2016,7,5,2,3,0],[4,2016,8,4,2,2,0],[4,2016,8,5,2,2,0],[4,2016,9,2,0,2,1],[4,2016,9,5,2,1,0],[4,2016,9,5,2,1,1],[4,2016,10,5,2,2,2],[4,2016,11,5,2,3,0],[4,2016,12,2,0,0,0],[4,2016,12,4,2,0,0],[4,2016,12,4,2,2,0],[4,2016,12,5,2,0,0],[4,2016,12,5,2,1,0],[4,2016,12,5,2,2,0],[4,2017,4,2,0,0,0],[4,2017,4,5,2,1,0],[4,2017,5,4,2,0,2],[4,2017,5,5,2,2,0],[4,2017,6,4,2,0,0],[4,2017,6,5,2,3,0],[4,2017,7,5,2,2,0],[4,2017,8,5,2,2,0],[4,2017,9,5,2,1,1],[4,2017,9,5,2,3,0],[4,2017,11,4,2,3,2],[4,2017,12,5,2,2,1],[4,2018,1,4,2,2,1],[4,2018,2,4,2,1,0],[4,2018,2,5,2,2,0],[4,2018,3,4,2,0,0],[4,2018,4,4,2,0,0],[4,2018,5,2,0,0,0],[4,2018,5,4,2,3,0],[4,2018,5,5,2,0,0],[4,2018,6,4,2,2,0],[4,2018,6,5,2,0,0],[4,2018,6,5,2,3,0],[4,2018,6,5,2,3,0],[4,2018,7,3,1,0,0],[4,2018,7,4,2,0,0],[4,2018,7,4,2,3,0],[4,2018,7,5,2,0,0],[4,2018,8,1,0,1,0],[4,2018,8,4,2,0,1],[4,2018,8,5,2,1,0],[4,2018,8,5,2,3,0],[4,2018,9,4,2,0,0],[4,2018,10,5,2,3,0],[4,2018,12,4,2,1,0],[4,2018,12,4,2,2,1],[4,2019,4,3,1,0,2],[4,2019,4,4,2,3,0],[4,2019,5,4,2,2,0],[4,2019,6,5,2,3,0],[4,2019,7,5,2,1,1],[4,2019,7,5,2,2,0],[4,2019,8,4,2,0,0],[4,2019,8,4,2,3,0],[4,2019,8,5,2,0,0],[4,2019,8,5,2,1,0],[4,2019,8,5,2,3,0],[4,2019,8,5,2,3,0],[4,2019,9,4,2,1,0],[4,2019,9,5,2,1,0],[4,2019,10,4,2,1,2],[4,2019,11,5,2,2,0],[4,2019,12,4,2,2,0],[4,2019,12,4,2,3,0],[4,2019,12,5,2,1,2],[4,2020,7,5,2,3,1],[4,2020,8,4,2,3,1],[4,2020,9,5,2,0,0],[4,2020,12,3,1,2,0],[4,2021,4,5,2,1,0],[4,2021,6,4,2,0,0],[4,2021,6,5,2,0,0],[4,2021,7,3,1,1,1],[4,2021,10,5,2,2,0],[4,2021,12,3,1,2,0],[4,2021,12,3,1,2,0],[4,2022,2,5,2,3,0],[4,2022,3,4,2,0,1],[4,2022,4,2,0,2,0],[4,2022,6,5,2,2,0],[4,2022,7,3,1,1,0],[4,2022,7,4,2,1,0],[4,2022,7,4,2,3,0],[4,2022,12,3,1,0,2],[4,2022,12,4,2,1,0],[4,2022,12,5,2,0,0],[4,2023,7,3,1,1,0],[4,2024,2,5,2,0,0],[4,2024,4,4,2,2,0],[4,2024,6,3,1,2,0],[4,2024,8,4,2,1,1],[4,2024,8,5,2,1,0],[4,2024,9,4,2,1,0],[4,2024,11,3,1,2,0],[4,2025,6,4,2,2,0],[4,2025,7,4,2,3,0],[4,2025,8,5,2,1,0],[4,2025,8,5,2,3,0],[4,2025,9,4,2,3,0],[4,2025,10,4,2,1,0],[4,2025,12,5,2,2,0],[5,2012,1,5,2,3,0],[5,2012,12,4,2,2,1],[5,2012,12,5,2,1,0],[5,2013,7,4,2,2,0],[5,2013,8,5,2,0,0],[5,2013,11,4,2,0,0],[5,2013,12,3,1,0,0],[5,2013,12,5,2,3,0],[5,2014,2,3,1,2,0],[5,2014,2,5,2,2,0],[5,2014,3,4,2,3,0],[5,2014,4,5,2,0,0],[5,2014,5,2,0,1,0],[5,2014,5,5,2,2,0],[5,2014,7,4,2,0,0],[5,2014,8,4,2,3,1],[5,2014,8,5,2,0,0],[5,2014,8,5,2,1,0],[5,2014,8,5,2,1,2],[5,2014,9,5,2,2,2],[5,2014,9,5,2,3,0],[5,2014,12,3,1,0,0],[5,2014,12,5,2,0,0],[5,2014,12,5,2,0,2],[5,2015,1,2,0,3,0],[5,2015,1,4,2,1,0],[5,2015,2,3,1,0,0],[5,2015,2,5,2,3,0],[5,2015,4,4,2,3,0],[5,2015,6,4,2,2,0],[5,2015,7,1,0,2,1],[5,2015,7,4,2,0,0],[5,2015,7,5,2,0,0],[5,2015,8,3,1,3,0],[5,2015,9,3,1,2,1],[5,2015,9,4,2,0,0],[5,2015,9,5,2,0,0],[5,2015,9,5,2,0,0],[5,2015,10,4,2,0,0],[5,2015,12,3,1,0,0],[5,2015,12,4,2,3,0],[5,2015,12,5,2,2,0],[5,2016,1,4,2,2,0],[5,2016,3,4,2,0,0],[5,2016,5,4,2,0,0],[5,2016,5,4,2,1,0],[5,2016,6,5,2,3,2],[5,2016,7,5,2,0,0],[5,2016,7,5,2,2,0],[5,2016,7,5,2,2,0],[5,2016,7,5,2,3,0],[5,2016,8,2,0,2,1],[5,2016,8,5,2,2,0],[5,2016,9,1,0,1,0],[5,2016,9,3,1,0,2],[5,2016,9,3,1,1,0],[5,2016,9,4,2,1,0],[5,2016,9,5,2,3,0],[5,2016,10,3,1,2,1],[5,2016,10,4,2,2,0],[5,2016,10,4,2,3,0],[5,2016,12,5,2,0,0],[5,2016,12,5,2,1,0],[5,2017,1,4,2,1,0],[5,2017,4,5,2,2,0],[5,2017,6,4,2,3,0],[5,2017,6,5,2,1,0],[5,2017,7,4,2,1,0],[5,2017,7,5,2,0,0],[5,2017,7,5,2,0,0],[5,2017,8,4,2,3,1],[5,2017,8,5,2,1,1],[5,2017,9,4,2,0,0],[5,2017,9,5,2,0,0],[5,2017,10,5,2,1,0],[5,2017,11,5,2,3,0],[5,2017,11,5,2,3,0],[5,2017,12,3,1,0,0],[5,2017,12,5,2,3,0],[5,2018,2,5,2,2,0],[5,2018,3,5,2,1,1],[5,2018,4,5,2,0,0],[5,2018,4,5,2,0,0],[5,2018,5,3,1,1,0],[5,2018,6,4,2,1,0],[5,2018,7,2,0,3,0],[5,2018,8,4,2,0,0],[5,2018,8,4,2,3,0],[5,2018,8,5,2,1,0],[5,2018,11,2,0,2,2],[5,2018,11,5,2,0,0],[5,2018,11,5,2,2,0],[5,2018,11,5,2,3,0],[5,2018,12,3,1,0,0],[5,2018,12,3,1,2,0],[5,2018,12,5,2,2,0],[5,2019,4,5,2,0,0],[5,2019,4,5,2,1,0],[5,2019,5,5,2,2,0],[5,2019,6,5,2,2,0],[5,2019,7,3,1,1,1],[5,2019,7,4,2,3,0],[5,2019,8,2,0,2,0],[5,2019,8,5,2,0,0],[5,2019,8,5,2,1,0],[5,2019,8,5,2,3,0],[5,2019,9,5,2,0,0],[5,2019,9,5,2,1,0],[5,2019,12,1,0,0,0],[5,2019,12,4,2,1,0],[5,2019,12,4,2,2,2],[5,2019,12,5,2,1,0],[5,2019,12,5,2,2,0],[5,2019,12,5,2,3,0],[5,2019,12,5,2,3,0],[5,2020,7,5,2,3,0],[5,2020,8,5,2,2,0],[5,2020,9,5,2,2,0],[5,2021,5,5,2,2,0],[5,2021,6,5,2,2,0],[5,2021,6,5,2,3,2],[5,2021,10,3,1,3,0],[5,2021,11,5,2,2,1],[5,2021,12,5,2,0,0],[5,2021,12,5,2,2,0],[5,2022,3,1,0,0,1],[5,2022,4,5,2,3,0],[5,2022,6,5,2,0,0],[5,2022,7,5,2,3,0],[5,2023,6,5,2,1,0],[5,2023,7,5,2,0,2],[5,2024,2,5,2,0,0],[5,2024,6,2,0,0,0],[5,2024,6,5,2,1,0],[5,2024,8,2,0,3,0],[5,2024,8,5,2,0,0],[5,2024,8,5,2,3,0],[5,2024,9,5,2,3,2],[5,2024,11,5,2,3,0],[5,2024,11,5,2,3,0],[5,2025,6,5,2,3,0],[5,2025,7,5,2,3,0],[5,2025,8,4,2,0,0],[5,2025,10,5,2,0,0],[6,2012,7,3,1,2,0],[6,2012,10,5,2,2,0],[6,2013,7,5,2,0,0],[6,2013,10,4,2,2,0],[6,2013,11,5,2,1,0],[6,2014,1,4,2,1,0],[6,2014,2,2,0,3,1],[6,2014,2,5,2,0,0],[6,2014,3,4,2,3,2],[6,2014,5,4,2,0,0],[6,2014,6,4,2,1,0],[6,2014,6,5,2,0,1],[6,2014,7,4,2,2,1],[6,2014,10,5,2,1,0],[6,2015,2,4,2,1,0],[6,2015,4,5,2,1,0],[6,2015,5,5,2,3,2],[6,2015,6,3,1,3,0],[6,2015,6,4,2,1,1],[6,2015,6,5,2,2,0],[6,2015,7,5,2,2,0],[6,2015,8,4,2,0,0],[6,2015,8,5,2,0,0],[6,2015,9,4,2,0,0],[6,2015,11,4,2,1,0],[6,2015,12,5,2,1,0],[6,2016,1,4,2,3,0],[6,2016,3,4,2,1,0],[6,2016,7,5,2,0,0],[6,2016,7,5,2,1,0],[6,2016,8,4,2,3,0],[6,2016,8,5,2,0,0],[6,2016,8,5,2,1,0],[6,2016,8,5,2,2,2],[6,2016,9,4,2,0,0],[6,2016,9,5,2,0,0],[6,2016,9,5,2,0,0],[6,2016,10,4,2,1,0],[6,2016,10,5,2,0,0],[6,2016,12,4,2,2,0],[6,2016,12,5,2,2,0],[6,2016,12,5,2,3,0],[6,2016,12,5,2,3,0],[6,2017,1,5,2,1,0],[6,2017,4,5,2,1,0],[6,2017,5,3,1,1,0],[6,2017,5,5,2,2,2],[6,2017,6,5,2,0,0],[6,2017,6,5,2,0,0],[6,2017,7,4,2,1,0],[6,2017,7,4,2,2,2],[6,2017,7,4,2,3,0],[6,2017,7,5,2,2,0],[6,2017,8,4,2,0,0],[6,2017,8,5,2,0,0],[6,2017,8,5,2,3,0],[6,2017,9,3,1,3,0],[6,2017,9,4,2,3,2],[6,2017,9,5,2,1,0],[6,2017,9,5,2,2,2],[6,2017,11,5,2,2,2],[6,2017,12,1,0,0,0],[6,2017,12,4,2,1,0],[6,2017,12,4,2,3,2],[6,2018,3,4,2,0,0],[6,2018,3,5,2,2,0],[6,2018,5,4,2,2,2],[6,2018,6,5,2,1,0],[6,2018,7,1,0,3,0],[6,2018,7,4,2,2,0],[6,2018,8,5,2,0,1],[6,2018,8,5,2,1,2],[6,2018,9,1,0,0,0],[6,2018,10,5,2,1,0],[6,2018,11,3,1,3,0],[6,2018,11,4,2,2,0],[6,2018,11,5,2,3,0],[6,2018,12,5,2,0,0],[6,2018,12,5,2,1,0],[6,2019,3,5,2,3,0],[6,2019,4,4,2,0,0],[6,2019,4,5,2,3,0],[6,2019,4,5,2,3,1],[6,2019,5,4,2,1,1],[6,2019,5,5,2,1,0],[6,2019,5,5,2,1,0],[6,2019,6,5,2,0,0],[6,2019,6,5,2,3,0],[6,2019,7,4,2,2,0],[6,2019,7,4,2,3,1],[6,2019,8,5,2,2,0],[6,2019,9,4,2,2,0],[6,2019,10,5,2,0,0],[6,2019,11,5,2,0,0],[6,2019,12,5,2,3,0],[6,2020,5,4,2,1,0],[6,2020,8,1,0,1,0],[6,2020,8,4,2,1,0],[6,2020,10,5,2,3,0],[6,2020,11,4,2,1,0],[6,2020,12,4,2,2,0],[6,2021,4,5,2,1,1],[6,2021,5,3,1,1,0],[6,2021,8,5,2,1,0],[6,2021,12,2,0,0,0],[6,2021,12,4,2,0,2],[6,2021,12,5,2,2,0],[6,2022,3,5,2,0,0],[6,2022,4,5,2,2,0],[6,2022,7,3,1,1,0],[6,2022,11,5,2,2,0],[6,2022,12,5,2,0,0],[6,2022,12,5,2,2,0],[6,2023,3,4,2,3,0],[6,2023,7,5,2,0,0],[6,2023,10,3,1,1,0],[6,2024,1,5,2,1,0],[6,2024,5,5,2,3,0],[6,2024,7,4,2,1,0],[6,2024,12,4,2,1,0],[6,2024,12,5,2,2,2],[6,2025,5,5,2,0,0],[6,2025,12,4,2,2,0],[6,2025,12,5,2,0,2],[7,2012,1,3,1,2,0],[7,2012,7,5,2,3,0],[7,2012,10,1,0,1,0],[7,2013,7,4,2,0,0],[7,2013,7,5,2,2,0],[7,2013,10,4,2,0,0],[7,2014,1,5,2,0,0],[7,2014,2,1,0,1,0],[7,2014,3,3,1,1,1],[7,2014,4,5,2,3,0],[7,2014,5,4,2,0,0],[7,2014,5,5,2,3,0],[7,2014,8,4,2,1,0],[7,2014,8,5,2,1,0],[7,2014,9,5,2,2,0],[7,2014,9,5,2,2,0],[7,2014,9,5,2,3,0],[7,2014,12,5,2,0,0],[7,2014,12,5,2,1,1],[7,2014,12,5,2,3,0],[7,2015,1,5,2,2,0],[7,2015,1,5,2,3,0],[7,2015,2,3,1,1,2],[7,2015,7,5,2,2,0],[7,2015,9,5,2,0,0],[7,2015,9,5,2,1,1],[7,2015,10,5,2,0,0],[7,2015,10,5,2,2,0],[7,2015,12,4,2,3,0],[7,2016,3,3,1,3,0],[7,2016,3,5,2,2,0],[7,2016,4,4,2,2,0],[7,2016,4,5,2,0,0],[7,2016,4,5,2,2,0],[7,2016,5,4,2,1,0],[7,2016,6,5,2,0,0],[7,2016,6,5,2,3,0],[7,2016,7,5,2,1,2],[7,2016,7,5,2,3,0],[7,2016,8,4,2,2,0],[7,2016,8,5,2,0,0],[7,2016,8,5,2,0,2],[7,2016,8,5,2,1,0],[7,2016,8,5,2,2,0],[7,2016,9,3,1,2,0],[7,2016,9,5,2,2,0],[7,2016,10,3,1,0,0],[7,2016,10,4,2,0,0],[7,2016,10,4,2,1,1],[7,2016,12,5,2,0,0],[7,2016,12,5,2,1,0],[7,2016,12,5,2,3,0],[7,2016,12,5,2,3,0],[7,2016,12,5,2,3,1],[7,2017,1,3,1,2,0],[7,2017,4,5,2,2,0],[7,2017,5,3,1,2,1],[7,2017,5,4,2,1,0],[7,2017,5,5,2,3,1],[7,2017,6,4,2,2,0],[7,2017,7,5,2,0,0],[7,2017,7,5,2,0,2],[7,2017,8,4,2,1,0],[7,2017,8,4,2,2,2],[7,2017,8,4,2,3,0],[7,2017,8,4,2,3,1],[7,2017,9,4,2,0,0],[7,2017,9,5,2,2,0],[7,2017,11,4,2,0,2],[7,2017,11,5,2,0,0],[7,2017,12,2,0,1,0],[7,2017,12,4,2,2,0],[7,2017,12,5,2,0,0],[7,2017,12,5,2,2,0],[7,2017,12,5,2,2,0],[7,2018,2,4,2,3,0],[7,2018,3,5,2,0,0],[7,2018,5,3,1,2,0],[7,2018,6,4,2,0,0],[7,2018,6,4,2,1,0],[7,2018,7,3,1,1,0],[7,2018,7,5,2,2,0],[7,2018,8,1,0,3,0],[7,2018,8,4,2,1,0],[7,2018,8,5,2,1,0],[7,2018,8,5,2,2,0],[7,2018,9,5,2,0,0],[7,2018,9,5,2,3,0],[7,2018,10,5,2,2,0],[7,2018,11,4,2,2,2],[7,2018,11,5,2,0,0],[7,2018,12,3,1,0,2],[7,2018,12,3,1,3,0],[7,2018,12,5,2,1,0],[7,2018,12,5,2,2,0],[7,2019,3,5,2,0,0],[7,2019,3,5,2,1,0],[7,2019,4,5,2,2,1],[7,2019,5,4,2,0,0],[7,2019,5,5,2,2,0],[7,2019,6,3,1,0,0],[7,2019,8,3,1,2,0],[7,2019,8,4,2,0,0],[7,2019,8,4,2,3,0],[7,2019,9,5,2,2,0],[7,2019,10,5,2,1,0],[7,2019,11,5,2,1,0],[7,2019,11,5,2,2,0],[7,2019,12,4,2,0,0],[7,2019,12,5,2,0,0],[7,2020,8,5,2,0,0],[7,2020,8,5,2,0,0],[7,2020,8,5,2,1,0],[7,2020,10,5,2,3,0],[7,2021,7,5,2,0,0],[7,2021,7,5,2,1,1],[7,2021,10,5,2,2,0],[7,2022,7,5,2,3,0],[7,2022,8,4,2,1,0],[7,2022,12,2,0,1,0],[7,2022,12,5,2,1,0],[7,2023,2,4,2,0,0],[7,2023,6,4,2,3,0],[7,2023,7,4,2,1,0],[7,2023,7,4,2,1,0],[7,2023,7,4,2,3,0],[7,2023,7,5,2,0,0],[7,2024,7,4,2,0,0],[7,2024,8,3,1,2,0],[7,2024,8,4,2,2,0],[7,2024,11,3,1,3,0],[7,2025,7,4,2,1,0],[8,2012,12,5,2,2,0],[8,2013,1,5,2,0,0],[8,2013,3,4,2,3,0],[8,2013,6,5,2,0,0],[8,2013,7,5,2,2,0],[8,2013,7,5,2,2,0],[8,2013,10,5,2,1,0],[8,2013,12,5,2,0,1],[8,2014,3,3,1,3,0],[8,2014,3,5,2,1,0],[8,2014,4,4,2,0,0],[8,2014,5,4,2,3,0],[8,2014,9,1,0,1,0],[8,2014,9,4,2,1,1],[8,2014,10,4,2,3,2],[8,2014,11,4,2,0,0],[8,2014,12,3,1,0,0],[8,2014,12,3,1,1,0],[8,2014,12,3,1,2,2],[8,2014,12,4,2,0,0],[8,2015,1,1,0,3,1],[8,2015,2,4,2,1,0],[8,2015,2,4,2,2,0],[8,2015,2,4,2,2,0],[8,2015,5,4,2,0,0],[8,2015,5,5,2,0,0],[8,2015,5,5,2,0,0],[8,2015,5,5,2,1,2],[8,2015,7,4,2,3,0],[8,2015,7,5,2,2,0],[8,2015,8,2,0,3,2],[8,2015,9,5,2,0,0],[8,2015,9,5,2,1,0],[8,2015,10,5,2,3,0],[8,2016,4,3,1,2,0],[8,2016,4,5,2,1,0],[8,2016,4,5,2,2,0],[8,2016,4,5,2,3,0],[8,2016,5,4,2,0,0],[8,2016,5,5,2,1,0],[8,2016,6,4,2,1,0],[8,2016,7,3,1,2,0],[8,2016,7,4,2,2,0],[8,2016,7,4,2,3,0],[8,2016,7,5,2,2,0],[8,2016,7,5,2,3,0],[8,2016,8,4,2,1,2],[8,2016,8,4,2,3,0],[8,2016,9,3,1,3,0],[8,2016,9,5,2,1,0],[8,2016,9,5,2,3,0],[8,2016,10,4,2,1,0],[8,2016,10,5,2,0,0],[8,2016,10,5,2,2,0],[8,2016,11,3,1,3,0],[8,2016,12,4,2,0,0],[8,2016,12,4,2,0,0],[8,2016,12,4,2,2,2],[8,2016,12,5,2,0,0],[8,2016,12,5,2,0,0],[8,2017,1,1,0,3,0],[8,2017,1,4,2,0,1],[8,2017,4,4,2,2,1],[8,2017,5,4,2,0,0],[8,2017,5,5,2,0,2],[8,2017,5,5,2,3,0],[8,2017,6,5,2,3,0],[8,2017,7,4,2,3,0],[8,2017,7,5,2,0,0],[8,2017,7,5,2,1,0],[8,2017,7,5,2,2,0],[8,2017,8,3,1,1,0],[8,2017,12,2,0,1,0],[8,2017,12,3,1,0,0],[8,2017,12,3,1,2,0],[8,2017,12,5,2,0,0],[8,2017,12,5,2,3,0],[8,2017,12,5,2,3,2],[8,2018,1,4,2,1,1],[8,2018,2,5,2,3,0],[8,2018,4,5,2,1,0],[8,2018,4,5,2,2,0],[8,2018,4,5,2,2,2],[8,2018,5,4,2,0,0],[8,2018,5,4,2,1,0],[8,2018,6,4,2,0,0],[8,2018,6,4,2,2,1],[8,2018,7,4,2,1,0],[8,2018,8,4,2,1,1],[8,2018,8,5,2,0,0],[8,2018,8,5,2,0,0],[8,2018,9,1,0,3,1],[8,2018,12,4,2,1,2],[8,2019,1,3,1,3,0],[8,2019,3,3,1,0,0],[8,2019,5,4,2,3,0],[8,2019,7,4,2,1,2],[8,2019,7,5,2,0,0],[8,2019,7,5,2,2,0],[8,2019,8,1,0,2,0],[8,2019,8,5,2,0,0],[8,2019,8,5,2,1,0],[8,2019,9,5,2,1,0],[8,2019,10,5,2,2,0],[8,2019,11,4,2,1,0],[8,2020,7,4,2,3,0],[8,2020,7,5,2,2,0],[8,2020,9,5,2,0,1],[8,2020,10,5,2,1,2],[8,2021,6,5,2,0,0],[8,2021,9,5,2,0,0],[8,2022,2,5,2,2,0],[8,2022,5,3,1,2,0],[8,2022,5,4,2,2,1],[8,2022,6,5,2,3,0],[8,2023,6,5,2,0,0],[8,2023,7,3,1,0,0],[8,2023,7,5,2,1,0],[8,2023,7,5,2,3,0],[8,2023,9,5,2,1,0],[8,2023,11,3,1,0,0],[8,2024,6,4,2,1,0],[8,2024,6,5,2,1,1],[8,2024,7,3,1,1,1],[8,2024,9,5,2,1,0],[8,2025,7,3,1,3,2],[8,2025,10,3,1,2,0],[9,2023,7,2,0,2,0],[9,2023,7,3,1,0,0],[9,2023,7,3,1,1,0],[9,2023,7,4,2,0,1],[9,2023,7,4,2,0,1],[9,2023,7,4,2,1,0],[9,2023,7,4,2,2,1],[9,2023,7,4,2,2,1],[9,2023,7,4,2,3,0],[9,2023,7,5,2,0,0],[9,2023,7,5,2,0,0],[9,2023,7,5,2,1,0],[9,2023,7,5,2,1,0],[9,2023,7,5,2,1,2],[9,2023,7,5,2,2,0],[9,2023,7,5,2,2,0],[9,2023,7,5,2,2,0],[9,2023,7,5,2,2,0],[9,2023,7,5,2,3,0],[9,2023,7,5,2,3,1],[10,2013,7,4,2,2,0],[10,2013,8,3,1,3,0],[10,2013,8,5,2,3,0],[10,2014,2,5,2,1,0],[10,2014,5,5,2,3,0],[10,2014,10,5,2,0,0],[10,2014,11,4,2,0,0],[10,2014,12,4,2,3,0],[10,2015,12,5,2,0,1],[10,2016,5,4,2,3,1],[10,2016,8,4,2,1,0],[10,2016,9,4,2,3,1],[10,2016,10,4,2,1,0],[10,2017,1,5,2,1,1],[10,2017,7,5,2,3,0],[10,2017,11,4,2,2,0],[10,2017,12,5,2,0,0],[10,2017,12,5,2,0,2],[10,2018,4,5,2,0,0],[10,2018,5,3,1,1,0],[10,2018,5,3,1,3,0],[10,2018,5,3,1,3,0],[10,2018,5,4,2,0,0],[10,2018,5,4,2,0,2],[10,2018,5,4,2,3,0],[10,2018,5,5,2,0,0],[10,2018,5,5,2,3,0],[10,2018,5,5,2,3,0],[10,2018,5,5,2,3,0],[10,2018,5,5,2,3,0],[10,2018,5,5,2,3,2],[10,2018,6,5,2,0,0],[10,2018,8,1,0,0,0],[10,2018,9,2,0,2,1],[10,2018,12,4,2,2,0],[10,2019,4,5,2,0,2],[10,2019,5,4,2,1,0],[10,2019,5,5,2,1,0],[10,2019,7,4,2,0,0],[10,2019,8,4,2,2,0],[10,2019,8,5,2,2,0],[10,2019,8,5,2,3,0],[10,2019,12,3,1,2,0],[10,2020,8,4,2,3,0],[10,2020,10,5,2,1,0],[10,2021,9,3,1,3,0],[10,2021,10,5,2,1,0],[10,2021,12,4,2,1,0],[10,2022,8,5,2,1,2],[10,2023,3,5,2,1,1],[10,2023,7,5,2,3,0],[10,2025,8,4,2,3,0],[11,2012,7,5,2,3,0],[11,2012,8,5,2,1,0],[11,2012,9,5,2,2,0],[11,2013,6,4,2,0,0],[11,2013,6,4,2,3,0],[11,2013,7,5,2,1,0],[11,2013,8,4,2,2,0],[11,2013,9,3,1,1,0],[11,2013,10,5,2,1,0],[11,2013,12,4,2,0,0],[11,2013,12,4,2,0,0],[11,2014,5,3,1,0,0],[11,2014,6,3,1,1,0],[11,2014,7,2,0,2,0],[11,2014,7,3,1,2,0],[11,2014,9,4,2,0,2],[11,2014,9,4,2,3,0],[11,2014,9,5,2,1,0],[11,2014,10,4,2,2,2],[11,2015,2,4,2,3,2],[11,2015,7,4,2,0,0],[11,2015,7,5,2,1,0],[11,2015,9,3,1,1,0],[11,2015,9,5,2,3,1],[11,2015,12,3,1,1,0],[11,2015,12,4,2,0,0],[11,2015,12,5,2,1,0],[11,2015,12,5,2,1,0],[11,2016,1,5,2,2,0],[11,2016,2,3,1,0,0],[11,2016,3,5,2,0,1],[11,2016,4,3,1,2,0],[11,2016,6,3,1,3,0],[11,2016,7,3,1,2,0],[11,2016,7,4,2,2,0],[11,2016,7,5,2,3,2],[11,2016,8,3,1,3,0],[11,2016,8,5,2,0,0],[11,2016,8,5,2,1,2],[11,2016,8,5,2,3,0],[11,2016,9,4,2,1,0],[11,2016,9,5,2,0,0],[11,2016,9,5,2,2,1],[11,2016,10,4,2,3,0],[11,2016,10,4,2,3,2],[11,2016,10,5,2,0,0],[11,2016,10,5,2,3,2],[11,2016,11,5,2,0,1],[11,2016,12,5,2,3,0],[11,2017,1,4,2,3,0],[11,2017,3,5,2,1,0],[11,2017,4,5,2,3,1],[11,2017,5,4,2,2,0],[11,2017,5,5,2,0,0],[11,2017,6,4,2,0,0],[11,2017,6,5,2,3,1],[11,2017,7,3,1,1,0],[11,2017,7,4,2,1,1],[11,2017,7,5,2,3,2],[11,2017,8,3,1,3,0],[11,2017,8,5,2,1,0],[11,2017,8,5,2,3,1],[11,2017,9,1,0,1,2],[11,2017,9,4,2,0,2],[11,2017,10,5,2,3,0],[11,2017,11,4,2,2,0],[11,2017,11,4,2,2,0],[11,2017,11,4,2,3,0],[11,2017,12,4,2,1,0],[11,2017,12,5,2,0,0],[11,2017,12,5,2,1,0],[11,2017,12,5,2,2,0],[11,2017,12,5,2,3,0],[11,2018,1,4,2,2,0],[11,2018,1,4,2,3,0],[11,2018,4,5,2,1,2],[11,2018,4,5,2,2,2],[11,2018,6,4,2,2,0],[11,2018,6,5,2,1,2],[11,2018,7,5,2,0,0],[11,2018,7,5,2,1,0],[11,2018,8,3,1,3,0],[11,2018,8,5,2,1,2],[11,2018,9,3,1,1,0],[11,2018,10,5,2,2,0],[11,2018,11,1,0,1,2],[11,2018,11,4,2,0,0],[11,2018,12,2,0,2,2],[11,2018,12,4,2,0,0],[11,2018,12,4,2,1,2],[11,2018,12,5,2,1,1],[11,2019,1,5,2,3,2],[11,2019,5,4,2,0,1],[11,2019,5,5,2,0,0],[11,2019,6,3,1,3,1],[11,2019,6,5,2,3,0],[11,2019,7,4,2,2,0],[11,2019,7,5,2,2,0],[11,2019,8,4,2,0,0],[11,2019,8,4,2,2,0],[11,2019,8,5,2,1,2],[11,2019,8,5,2,3,0],[11,2019,8,5,2,3,0],[11,2019,8,5,2,3,0],[11,2019,9,4,2,3,0],[11,2019,11,4,2,2,0],[11,2019,12,3,1,1,0],[11,2019,12,5,2,1,1],[11,2019,12,5,2,2,0],[11,2019,12,5,2,2,2],[11,2019,12,5,2,3,0],[11,2020,7,5,2,0,0],[11,2020,10,4,2,2,0],[11,2021,7,5,2,1,2],[11,2021,10,4,2,1,0],[11,2021,10,4,2,3,0],[11,2021,12,5,2,1,2],[11,2022,3,5,2,2,0],[11,2022,4,4,2,3,2],[11,2022,4,5,2,0,0],[11,2022,7,4,2,0,0],[11,2022,9,4,2,3,2],[11,2022,12,4,2,1,0],[11,2022,12,5,2,2,1],[11,2023,3,5,2,3,1],[11,2023,7,5,2,2,0],[11,2023,7,5,2,3,0],[11,2023,8,5,2,1,2],[11,2023,9,4,2,3,2],[11,2024,4,3,1,3,0],[11,2024,4,4,2,0,0],[11,2024,8,4,2,0,0],[11,2024,8,5,2,1,1],[11,2024,9,5,2,1,0],[11,2024,11,4,2,0,0],[11,2025,7,3,1,2,0],[11,2025,8,4,2,0,0],[11,2025,8,5,2,2,0],[12,2012,8,4,2,0,2],[12,2013,9,5,2,1,0],[12,2013,9,5,2,2,1],[12,2013,10,2,0,0,0],[12,2014,1,4,2,2,0],[12,2014,4,5,2,1,1],[12,2014,5,4,2,0,0],[12,2014,5,5,2,1,0],[12,2014,8,4,2,1,0],[12,2014,9,5,2,3,0],[12,2014,10,5,2,1,0],[12,2014,11,4,2,2,0],[12,2014,12,3,1,1,0],[12,2014,12,4,2,0,0],[12,2014,12,5,2,2,0],[12,2015,3,5,2,3,0],[12,2015,4,4,2,2,0],[12,2015,6,4,2,3,0],[12,2015,8,4,2,3,0],[12,2015,8,5,2,1,0],[12,2015,8,5,2,2,0],[12,2015,9,1,0,2,2],[12,2015,9,5,2,2,0],[12,2015,12,2,0,2,2],[12,2015,12,4,2,3,0],[12,2015,12,5,2,1,0],[12,2015,12,5,2,2,0],[12,2016,1,4,2,3,0],[12,2016,2,3,1,1,0],[12,2016,4,5,2,1,0],[12,2016,4,5,2,3,0],[12,2016,7,4,2,2,0],[12,2016,7,5,2,0,0],[12,2016,7,5,2,2,0],[12,2016,7,5,2,3,0],[12,2016,8,2,0,1,0],[12,2016,9,5,2,0,0],[12,2016,9,5,2,0,1],[12,2016,10,2,0,1,0],[12,2016,10,4,2,1,0],[12,2016,11,3,1,1,0],[12,2016,11,4,2,1,0],[12,2016,11,5,2,1,0],[12,2016,12,4,2,1,1],[12,2016,12,5,2,0,0],[12,2016,12,5,2,3,0],[12,2017,1,5,2,3,1],[12,2017,7,4,2,1,0],[12,2017,7,5,2,1,0],[12,2017,7,5,2,2,1],[12,2017,7,5,2,3,0],[12,2017,7,5,2,3,1],[12,2017,8,5,2,1,1],[12,2017,8,5,2,2,0],[12,2017,9,5,2,3,0],[12,2017,11,5,2,3,0],[12,2017,12,5,2,0,0],[12,2017,12,5,2,0,0],[12,2017,12,5,2,2,0],[12,2018,3,5,2,2,0],[12,2018,4,5,2,3,0],[12,2018,6,5,2,0,0],[12,2018,6,5,2,0,0],[12,2018,7,2,0,0,0],[12,2018,8,3,1,0,0],[12,2018,8,3,1,3,1],[12,2018,8,5,2,0,0],[12,2018,8,5,2,1,0],[12,2018,10,3,1,2,2],[12,2018,11,3,1,1,0],[12,2018,11,4,2,0,1],[12,2018,11,4,2,1,2],[12,2018,11,4,2,2,0],[12,2018,11,4,2,3,0],[12,2018,11,5,2,2,0],[12,2018,12,5,2,0,0],[12,2018,12,5,2,0,0],[12,2018,12,5,2,3,0],[12,2019,3,5,2,1,1],[12,2019,4,4,2,1,1],[12,2019,5,5,2,1,0],[12,2019,6,5,2,2,0],[12,2019,6,5,2,2,0],[12,2019,6,5,2,2,2],[12,2019,8,3,1,1,1],[12,2019,8,5,2,0,0],[12,2019,9,5,2,0,0],[12,2019,9,5,2,1,0],[12,2019,10,4,2,2,0],[12,2019,12,4,2,0,0],[12,2019,12,5,2,0,0],[12,2019,12,5,2,1,0],[12,2020,1,5,2,1,0],[12,2020,2,4,2,1,1],[12,2020,6,4,2,0,2],[12,2020,6,4,2,2,0],[12,2020,8,5,2,0,0],[12,2020,8,5,2,1,0],[12,2020,12,3,1,3,0],[12,2020,12,5,2,3,0],[12,2021,2,5,2,3,0],[12,2021,5,4,2,2,0],[12,2021,8,5,2,3,0],[12,2021,10,5,2,2,0],[12,2022,6,5,2,3,0],[12,2022,9,4,2,1,0],[12,2022,9,5,2,0,0],[12,2022,12,4,2,3,0],[12,2023,1,5,2,2,0],[12,2023,8,3,1,3,1],[12,2024,1,5,2,3,0],[12,2024,7,3,1,3,0],[12,2024,7,4,2,1,0],[12,2024,8,4,2,1,0],[12,2024,11,4,2,1,0],[12,2024,12,3,1,3,0],[12,2024,12,5,2,1,0],[12,2025,8,4,2,1,0],[12,2025,12,4,2,1,0],[12,2025,12,4,2,3,0],[13,2012,10,3,1,3,0],[13,2012,12,4,2,1,1],[13,2013,6,4,2,0,0],[13,2013,9,3,1,3,0],[13,2013,9,5,2,1,0],[13,2013,10,3,1,2,0],[13,2013,10,5,2,0,0],[13,2013,10,5,2,0,0],[13,2013,11,5,2,2,1],[13,2013,11,5,2,3,0],[13,2013,12,4,2,2,0],[13,2014,1,4,2,1,0],[13,2014,2,5,2,2,0],[13,2014,6,5,2,2,0],[13,2014,9,4,2,1,0],[13,2014,9,5,2,0,0],[13,2014,9,5,2,0,0],[13,2014,12,4,2,0,0],[13,2014,12,4,2,0,0],[13,2014,12,5,2,3,0],[13,2015,2,5,2,0,0],[13,2015,5,3,1,0,0],[13,2015,5,5,2,2,0],[13,2015,6,3,1,0,0],[13,2015,8,3,1,1,0],[13,2015,8,5,2,1,0],[13,2015,8,5,2,1,0],[13,2015,9,5,2,2,0],[13,2015,9,5,2,2,0],[13,2015,12,2,0,0,0],[13,2016,1,4,2,3,0],[13,2016,1,5,2,3,0],[13,2016,4,5,2,2,1],[13,2016,7,2,0,1,0],[13,2016,7,5,2,1,0],[13,2016,7,5,2,2,0],[13,2016,8,5,2,1,0],[13,2016,8,5,2,1,0],[13,2016,8,5,2,2,0],[13,2016,9,5,2,1,0],[13,2016,11,5,2,0,0],[13,2016,12,3,1,0,2],[13,2016,12,4,2,2,0],[13,2016,12,5,2,0,2],[13,2016,12,5,2,1,0],[13,2016,12,5,2,3,0],[13,2017,1,5,2,2,0],[13,2017,4,3,1,1,0],[13,2017,5,4,2,0,0],[13,2017,5,5,2,3,0],[13,2017,8,3,1,2,1],[13,2017,8,4,2,2,0],[13,2017,8,5,2,1,0],[13,2017,8,5,2,1,0],[13,2017,8,5,2,2,1],[13,2017,9,5,2,0,0],[13,2017,10,2,0,2,0],[13,2017,11,5,2,1,2],[13,2017,12,4,2,1,0],[13,2017,12,5,2,0,0],[13,2017,12,5,2,2,0],[13,2017,12,5,2,3,0],[13,2018,1,4,2,0,0],[13,2018,2,4,2,1,0],[13,2018,3,4,2,2,0],[13,2018,4,5,2,2,0],[13,2018,7,4,2,3,0],[13,2018,8,5,2,2,0],[13,2018,9,5,2,0,0],[13,2018,9,5,2,1,2],[13,2018,11,5,2,0,0],[13,2018,11,5,2,1,0],[13,2019,3,4,2,0,0],[13,2019,4,4,2,0,0],[13,2019,4,4,2,0,0],[13,2019,4,5,2,3,0],[13,2019,5,4,2,0,2],[13,2019,5,5,2,0,0],[13,2019,6,5,2,1,0],[13,2019,7,4,2,3,0],[13,2019,7,4,2,3,0],[13,2019,8,5,2,2,0],[13,2019,9,3,1,3,0],[13,2019,9,5,2,3,0],[13,2019,9,5,2,3,0],[13,2019,10,5,2,0,0],[13,2019,12,4,2,1,0],[13,2019,12,5,2,0,0],[13,2019,12,5,2,1,0],[13,2019,12,5,2,3,0],[13,2019,12,5,2,3,0],[13,2020,5,4,2,3,0],[13,2020,6,3,1,2,0],[13,2020,7,3,1,2,0],[13,2020,7,5,2,0,0],[13,2020,8,3,1,2,0],[13,2020,8,5,2,2,0],[13,2020,9,5,2,0,0],[13,2020,11,4,2,3,0],[13,2020,12,4,2,2,0],[13,2020,12,5,2,1,0],[13,2021,2,5,2,1,1],[13,2021,6,4,2,1,0],[13,2021,10,5,2,0,2],[13,2021,12,5,2,3,1],[13,2022,12,5,2,1,0],[13,2023,6,5,2,1,0],[13,2023,7,5,2,1,2],[13,2023,7,5,2,2,0],[13,2023,8,5,2,1,0],[13,2023,10,3,1,2,0],[13,2023,11,4,2,3,0],[13,2024,8,3,1,0,1],[13,2024,8,4,2,2,0],[13,2024,11,5,2,0,1],[13,2024,12,3,1,0,0],[13,2024,12,3,1,0,0],[13,2025,5,5,2,1,0],[13,2025,7,5,2,3,0],[13,2025,12,5,2,0,0],[14,2013,10,5,2,2,0],[14,2014,3,5,2,3,0],[14,2014,6,5,2,2,0],[14,2014,7,5,2,1,0],[14,2014,9,4,2,1,0],[14,2014,11,3,1,0,0],[14,2014,12,5,2,2,0],[14,2015,1,4,2,1,0],[14,2015,6,5,2,3,1],[14,2015,7,4,2,3,0],[14,2015,7,5,2,1,0],[14,2015,9,4,2,3,1],[14,2015,12,5,2,2,1],[14,2016,2,4,2,3,0],[14,2016,3,5,2,2,0],[14,2016,12,2,0,2,0],[14,2016,12,4,2,0,0],[14,2016,12,4,2,1,0],[14,2016,12,4,2,1,0],[14,2016,12,5,2,1,0],[14,2016,12,5,2,3,0],[14,2017,1,5,2,1,0],[14,2017,4,5,2,0,0],[14,2017,8,5,2,2,0],[14,2017,11,4,2,0,0],[14,2017,11,5,2,2,1],[14,2017,12,5,2,3,0],[14,2018,1,5,2,1,2],[14,2018,3,5,2,1,0],[14,2018,3,5,2,3,0],[14,2018,8,5,2,0,0],[14,2018,8,5,2,1,1],[14,2018,8,5,2,3,0],[14,2018,12,4,2,2,0],[14,2018,12,5,2,3,1],[14,2019,3,4,2,1,0],[14,2019,4,4,2,1,0],[14,2019,4,5,2,3,0],[14,2019,8,4,2,0,0],[14,2019,8,5,2,3,0],[14,2019,10,5,2,0,0],[14,2019,12,4,2,1,0],[14,2019,12,4,2,1,0],[14,2021,6,4,2,1,0],[14,2021,8,5,2,0,0],[14,2022,6,5,2,1,0],[14,2022,7,5,2,3,0],[14,2022,7,5,2,3,0],[14,2023,1,5,2,3,0],[14,2023,7,2,0,2,1],[14,2023,8,5,2,1,0],[14,2024,4,5,2,3,0],[14,2025,12,2,0,2,0],[15,2013,9,5,2,2,0],[15,2013,10,5,2,2,0],[15,2013,11,5,2,3,0],[15,2014,3,4,2,2,0],[15,2014,4,4,2,0,0],[15,2014,7,4,2,1,0],[15,2014,7,5,2,1,0],[15,2014,8,5,2,3,0],[15,2014,9,4,2,1,0],[15,2015,2,5,2,1,0],[15,2015,4,5,2,2,0],[15,2015,8,5,2,2,0],[15,2015,9,5,2,2,1],[15,2015,10,4,2,1,0],[15,2015,12,5,2,0,0],[15,2016,3,5,2,2,0],[15,2016,8,2,0,2,0],[15,2016,8,4,2,0,1],[15,2016,9,1,0,3,2],[15,2016,11,5,2,0,2],[15,2016,12,4,2,2,2],[15,2017,6,5,2,2,0],[15,2017,8,4,2,1,2],[15,2017,8,4,2,3,0],[15,2017,9,5,2,1,0],[15,2018,4,5,2,0,0],[15,2018,6,5,2,2,0],[15,2018,7,4,2,3,0],[15,2018,8,5,2,2,0],[15,2018,11,5,2,0,0],[15,2018,11,5,2,2,1],[15,2019,1,5,2,3,0],[15,2019,6,5,2,3,0],[15,2019,8,1,0,0,2],[15,2019,8,5,2,0,0],[15,2019,8,5,2,2,0],[15,2019,11,5,2,0,2],[15,2019,12,5,2,1,0],[15,2019,12,5,2,1,0],[15,2020,1,3,1,2,0],[15,2020,6,4,2,0,0],[15,2020,10,3,1,0,2],[15,2022,7,5,2,1,2],[15,2023,6,5,2,3,0],[15,2024,1,5,2,1,0],[15,2024,6,5,2,3,0],[15,2024,7,5,2,0,0],[15,2024,8,5,2,2,0],[15,2025,8,5,2,1,0],[17,2013,6,5,2,2,0],[17,2013,7,5,2,2,0],[17,2013,11,5,2,1,0],[17,2014,1,5,2,2,0],[17,2014,4,5,2,0,0],[17,2014,5,3,1,1,2],[17,2014,5,5,2,1,0],[17,2014,5,5,2,2,0],[17,2014,6,4,2,0,0],[17,2014,7,5,2,3,0],[17,2014,9,4,2,2,0],[17,2014,9,5,2,3,0],[17,2014,10,3,1,2,0],[17,2014,10,5,2,3,0],[17,2014,11,5,2,0,0],[17,2014,12,5,2,2,0],[17,2015,2,4,2,3,0],[17,2015,3,3,1,2,0],[17,2015,4,5,2,3,0],[17,2015,5,4,2,1,0],[17,2015,6,5,2,1,0],[17,2015,7,4,2,1,0],[17,2015,7,5,2,1,0],[17,2015,7,5,2,1,1],[17,2015,8,5,2,1,0],[17,2015,8,5,2,1,0],[17,2015,8,5,2,2,0],[17,2015,8,5,2,3,0],[17,2015,11,5,2,0,0],[17,2015,12,4,2,0,0],[17,2016,1,5,2,3,0],[17,2016,4,5,2,0,0],[17,2016,6,5,2,3,0],[17,2016,7,5,2,1,0],[17,2016,8,3,1,2,0],[17,2016,8,3,1,3,1],[17,2016,8,4,2,0,0],[17,2016,8,4,2,2,0],[17,2016,8,5,2,0,0],[17,2016,9,4,2,2,1],[17,2016,10,4,2,0,0],[17,2016,10,5,2,2,0],[17,2016,10,5,2,3,1],[17,2016,11,3,1,1,0],[17,2016,11,4,2,0,0],[17,2016,11,4,2,2,2],[17,2016,12,4,2,0,2],[17,2017,1,4,2,0,0],[17,2017,1,5,2,2,0],[17,2017,4,4,2,1,0],[17,2017,6,3,1,2,1],[17,2017,7,4,2,1,2],[17,2017,7,4,2,2,0],[17,2017,7,5,2,2,0],[17,2017,8,1,0,3,1],[17,2017,8,4,2,0,0],[17,2017,8,4,2,0,0],[17,2017,8,5,2,2,1],[17,2017,8,5,2,2,1],[17,2017,8,5,2,3,0],[17,2017,9,5,2,0,0],[17,2017,9,5,2,3,0],[17,2017,9,5,2,3,0],[17,2017,10,4,2,3,0],[17,2017,12,5,2,0,0],[17,2017,12,5,2,0,0],[17,2017,12,5,2,2,1],[17,2018,1,5,2,1,1],[17,2018,3,3,1,3,0],[17,2018,3,4,2,0,1],[17,2018,3,5,2,3,0],[17,2018,4,4,2,1,0],[17,2018,4,5,2,3,2],[17,2018,6,1,0,3,2],[17,2018,6,3,1,3,0],[17,2018,6,5,2,0,0],[17,2018,6,5,2,2,0],[17,2018,7,5,2,3,0],[17,2018,8,3,1,3,1],[17,2018,8,5,2,3,2],[17,2018,10,3,1,0,0],[17,2018,11,3,1,1,0],[17,2018,11,4,2,0,0],[17,2018,12,4,2,1,0],[17,2018,12,4,2,2,0],[17,2018,12,5,2,3,0],[17,2019,1,4,2,1,0],[17,2019,1,5,2,1,0],[17,2019,4,5,2,1,1],[17,2019,4,5,2,3,1],[17,2019,5,5,2,1,0],[17,2019,5,5,2,1,2],[17,2019,6,5,2,2,0],[17,2019,7,3,1,0,0],[17,2019,7,4,2,2,0],[17,2019,7,4,2,2,0],[17,2019,9,2,0,2,0],[17,2019,9,4,2,1,0],[17,2019,9,5,2,1,0],[17,2019,9,5,2,3,0],[17,2019,10,3,1,3,1],[17,2019,10,5,2,3,1],[17,2019,12,4,2,0,1],[17,2019,12,4,2,1,2],[17,2019,12,5,2,0,0],[17,2019,12,5,2,1,0],[17,2019,12,5,2,3,0],[17,2019,12,5,2,3,1],[17,2020,6,3,1,2,2],[17,2020,8,5,2,2,0],[17,2020,9,4,2,0,0],[17,2020,9,5,2,2,1],[17,2020,10,4,2,1,0],[17,2021,5,5,2,1,0],[17,2021,12,5,2,1,0],[17,2021,12,5,2,2,0],[17,2022,9,4,2,2,0],[17,2022,12,3,1,0,0],[17,2023,3,5,2,3,0],[17,2023,6,5,2,2,2],[17,2023,7,4,2,3,0],[17,2023,8,5,2,0,0],[17,2023,8,5,2,0,1],[17,2024,8,3,1,1,2],[17,2024,8,3,1,2,0],[17,2024,8,5,2,1,0],[17,2024,12,5,2,0,0],[17,2025,12,5,2,3,0]],"G":{"n":[4,5,3,11,1,8,7,12,17,6,13,2,14,15,10],"p":[[0.7427,0.0036],[1.0,0.4389],[0.3966,0.7045],[0.8643,0.2546],[0.5368,0.2139],[0.6875,0.501],[0.8419,0.658],[0.1131,0.962],[0.1108,0.7132],[0.2876,0.4892],[0.4084,0.9705],[0.0,0.5362],[0.2638,0.0],[0.0782,0.2291],[0.7764,1.0]],"f":[["2012-2025",732,569],["2012-2019",575,455],["2020-2021",50,39],["2022-2025",107,75],["2012",13,7],["2013",28,21],["2014",62,53],["2015",62,49],["2016",119,91],["2017",98,78],["2018",107,79],["2019",86,77],["2020",29,21],["2021",21,18],["2022",25,21],["2023",40,17],["2024",28,25],["2025",14,12]],"v":[[147,111,11,25,2,5,13,11,25,12,24,19,4,7,10,1,7,7],[144,115,10,19,3,5,16,18,21,16,17,19,3,7,4,2,9,4],[150,117,15,18,3,6,12,9,23,26,20,18,10,5,7,4,6,1],[138,111,6,21,3,8,8,9,21,24,18,20,2,4,7,5,6,3],[132,110,9,13,4,5,7,11,25,16,26,16,5,4,4,3,5,1],[127,105,6,16,1,7,12,14,26,18,15,12,4,2,4,6,4,2],[132,110,7,15,3,3,14,9,25,21,20,15,4,3,4,6,4,1],[120,92,12,16,1,3,11,12,19,13,19,14,8,4,4,2,7,3],[128,108,8,12,0,3,13,14,17,20,19,22,5,3,2,5,4,1],[124,95,12,17,2,3,9,12,17,21,15,16,6,6,6,3,5,3],[120,91,14,15,2,9,9,10,16,16,10,19,10,4,1,6,5,3],[121,98,6,17,1,5,9,9,24,15,18,17,3,3,4,4,5,4],[53,43,2,8,0,1,6,6,8,6,8,8,0,2,3,3,1,1],[49,39,3,7,0,3,6,6,6,4,6,8,3,0,1,1,4,1],[52,43,5,4,0,3,5,1,4,5,17,8,2,3,1,2,0,1]],"m":[[140,104,11,25,2,3,11,11,22,12,24,19,4,7,10,1,7,7],[133,106,10,17,2,4,13,17,21,15,15,19,3,7,2,2,9,4],[134,108,11,15,2,6,11,9,19,26,18,17,7,4,6,3,6,0],[124,98,5,21,2,8,8,9,18,18,16,19,2,3,7,5,6,3],[121,99,9,13,4,5,7,10,23,14,23,13,5,4,4,3,5,1],[117,98,6,13,0,6,12,10,26,17,15,12,4,2,3,5,3,2],[121,101,6,14,3,2,14,8,22,19,18,15,4,2,4,5,4,1],[110,85,11,14,0,3,10,11,17,12,18,14,7,4,4,2,6,2],[114,95,7,12,0,3,13,12,13,17,18,19,4,3,2,5,4,1],[116,90,10,16,2,3,8,11,17,19,14,16,4,6,6,3,4,3],[113,85,13,15,1,9,9,10,14,15,9,18,9,4,1,6,5,3],[109,86,6,17,1,3,8,7,19,14,17,17,3,3,4,4,5,4],[53,43,2,8,0,1,6,6,8,6,8,8,0,2,3,3,1,1],[49,39,3,7,0,3,6,6,6,4,6,8,3,0,1,1,4,1],[40,31,5,4,0,3,5,1,4,5,5,8,2,3,1,2,0,1]],"r":[[1,3,6,1,6,12,5,7,2,12,1,5,12,2,1,14,3,1],[2,1,4,5,7,7,3,1,5,6,11,1,11,1,11,12,1,3],[3,2,2,7,4,3,4,10,7,1,3,6,2,5,3,9,6,0],[4,8,12,2,5,2,14,8,10,5,8,3,14,8,2,1,2,4],[6,7,5,11,3,5,15,9,3,10,2,9,3,11,6,8,8,13],[5,5,8,6,0,4,6,3,1,7,10,12,6,13,9,2,10,8],[7,4,11,10,1,11,1,13,4,3,6,11,7,14,5,4,13,11],[8,9,3,9,0,8,7,2,8,8,7,8,4,6,10,13,4,6],[9,6,9,12,0,13,2,6,12,2,4,4,8,9,12,5,11,9],[10,11,7,3,2,9,10,5,9,4,9,10,9,3,4,7,12,2],[12,12,1,8,8,1,8,4,11,11,13,7,1,4,13,3,9,5],[11,10,10,4,9,10,9,11,6,9,5,2,10,12,7,6,7,7],[13,13,15,13,0,15,13,14,13,13,12,13,0,10,8,10,14,10],[14,14,14,14,0,6,11,12,14,15,14,15,5,0,15,15,5,12],[15,15,13,15,0,14,12,15,15,14,15,14,13,7,14,11,0,14]],"e":[[2,7,[39,30,5,4,0,3,1,1,6,6,10,3,4,1,1,0,3,0]],[0,1,[39,25,5,9,0,1,4,4,4,2,3,7,2,3,2,0,5,2]],[0,3,[38,27,2,9,1,0,2,3,4,6,7,4,0,2,5,0,2,2]],[4,0,[37,29,3,5,1,1,2,2,5,2,11,5,1,2,3,0,1,1]],[5,1,[36,28,3,5,0,1,4,6,7,4,2,4,2,1,1,1,2,1]],[6,0,[35,27,2,6,1,0,4,1,6,3,9,3,1,1,3,1,1,1]],[11,2,[34,29,1,4,1,1,2,2,6,5,6,6,1,0,2,1,1,0]],[4,1,[34,26,4,4,2,2,2,3,6,3,3,5,1,3,0,0,4,0]],[5,0,[34,27,2,5,0,2,2,1,7,5,6,4,1,1,2,0,1,2]],[8,2,[33,31,1,1,0,0,4,3,3,9,6,6,1,0,0,1,0,0]],[1,3,[33,29,1,3,0,2,2,4,4,6,5,6,0,1,1,0,1,1]],[5,6,[32,27,1,4,0,1,3,5,9,3,3,3,1,0,0,2,1,1]],[8,9,[32,25,3,4,0,1,3,4,3,5,4,5,1,2,0,2,1,1]],[8,7,[32,26,2,4,0,0,5,3,2,6,6,4,1,1,1,1,1,1]],[11,7,[31,26,3,2,0,1,3,2,7,2,7,4,2,1,0,0,1,1]],[10,2,[30,26,1,3,1,3,3,1,3,5,3,7,1,0,0,1,2,0]],[10,7,[30,20,5,5,0,2,0,6,4,2,1,5,3,2,0,1,3,1]],[5,4,[30,25,1,4,0,2,1,3,9,4,5,1,1,0,1,1,2,0]],[4,3,[30,24,1,5,1,1,1,2,6,3,5,5,0,1,2,2,0,1]],[6,3,[30,26,2,2,1,1,3,1,7,4,3,6,0,2,1,1,0,0]],[10,9,[30,23,2,5,0,2,2,3,3,3,4,6,2,0,1,2,1,1]],[10,11,[28,20,3,5,1,1,1,2,6,3,2,4,2,1,1,2,0,2]],[6,1,[27,20,2,5,1,0,6,3,3,1,2,4,1,1,0,2,3,0]],[11,9,[27,18,3,6,0,0,1,0,4,6,3,4,1,2,3,1,0,2]],[10,8,[26,20,3,3,0,2,3,3,3,2,2,5,2,1,0,2,1,0]],[2,9,[26,19,3,4,1,1,3,2,1,6,4,1,2,1,2,0,2,0]],[6,4,[23,20,1,2,1,0,2,0,5,2,7,3,1,0,0,0,2,0]],[8,11,[21,18,1,2,0,0,2,0,4,4,3,5,0,1,1,0,1,0]],[5,3,[21,17,1,3,0,3,0,2,3,3,3,3,1,0,0,3,0,0]],[9,0,[19,15,2,2,1,0,1,0,5,2,3,3,0,2,1,0,0,1]],[7,9,[18,13,2,3,0,0,1,3,1,3,1,4,0,2,0,0,2,1]],[2,3,[17,13,2,2,0,2,0,1,2,5,2,1,1,1,0,1,1,0]],[0,12,[16,11,1,4,0,0,0,2,1,1,4,3,0,1,2,0,1,1]],[2,4,[15,11,3,1,0,0,1,1,6,1,1,1,2,1,0,1,0,0]],[2,6,[14,12,1,1,1,1,0,1,0,7,1,1,0,1,1,0,0,0]],[1,12,[14,11,1,2,0,0,1,2,2,2,1,3,0,1,1,1,0,0]],[3,13,[14,12,0,2,0,2,1,2,2,0,1,4,0,0,0,0,1,1]],[9,12,[13,10,1,2,0,1,1,2,1,2,2,1,0,1,1,0,0,1]],[11,12,[13,13,0,0,0,0,2,2,2,2,1,4,0,0,0,0,0,0]],[1,14,[13,12,0,1,0,1,1,0,4,2,0,4,0,0,0,0,0,1]],[2,1,[13,10,2,1,0,0,1,2,2,1,2,2,0,2,1,0,0,0]],[11,1,[12,11,0,1,0,1,0,3,1,2,1,3,0,0,0,0,1,0]],[8,1,[12,11,1,0,0,0,2,2,2,1,4,0,0,1,0,0,0,0]],[10,3,[12,9,1,2,0,4,1,0,0,3,1,0,1,0,0,0,1,1]],[10,5,[12,8,3,1,0,1,3,1,2,0,1,0,2,1,0,1,0,0]],[2,5,[12,8,1,3,0,0,1,1,3,2,0,1,0,1,2,1,0,0]],[7,13,[11,8,2,1,0,1,2,2,0,1,1,1,2,0,0,0,1,0]],[9,4,[11,10,0,1,0,0,0,1,2,3,3,1,0,0,1,0,0,0]],[9,6,[11,11,0,0,2,1,0,1,3,2,2,0,0,0,0,0,0,0]],[7,6,[11,10,0,1,0,0,3,0,2,2,1,2,0,0,1,0,0,0]],[8,6,[11,10,1,0,0,0,3,0,1,4,1,1,1,0,0,0,0,0]],[8,13,[11,9,0,2,0,0,1,1,0,2,3,2,0,0,0,1,1,0]],[7,12,[11,8,1,2,0,0,1,1,3,1,1,1,0,1,0,1,0,1]],[11,0,[11,10,0,1,0,1,0,3,2,0,2,2,0,0,0,0,0,1]],[10,6,[11,9,1,1,0,1,2,1,1,3,0,1,1,0,0,1,0,0]],[8,5,[11,10,0,1,0,0,2,2,2,0,2,2,0,0,0,1,0,0]],[10,4,[11,8,2,1,0,1,0,1,3,1,2,0,2,0,0,1,0,0]],[11,4,[10,8,1,1,0,1,0,2,1,1,1,2,1,0,0,0,1,0]],[11,5,[10,7,0,3,0,0,0,0,2,1,1,3,0,0,0,2,1,0]],[8,3,[10,5,1,4,0,1,0,0,0,1,1,2,1,0,1,1,2,0]],[0,13,[10,8,0,2,0,0,3,0,3,0,0,2,0,0,1,0,0,1]],[6,13,[10,9,1,0,0,1,1,2,2,1,1,1,1,0,0,0,0,0]],[11,13,[9,5,1,3,0,0,1,0,1,1,1,1,1,0,0,0,3,0]],[2,13,[9,5,2,2,0,1,1,1,0,1,0,1,2,0,0,0,2,0]],[7,4,[9,6,2,1,0,0,0,1,3,1,1,0,2,0,1,0,0,0]],[5,13,[9,7,1,1,0,1,0,2,2,1,1,0,1,0,0,0,1,0]],[1,13,[9,8,0,1,0,0,1,3,0,2,1,1,0,0,0,0,1,0]],[2,12,[9,7,1,1,0,0,2,0,1,1,1,2,0,1,1,0,0,0]],[3,14,[9,7,1,1,0,2,0,1,1,1,0,2,1,0,0,1,0,0]],[5,14,[9,8,1,0,0,1,1,0,0,2,2,2,0,1,0,0,0,0]],[9,1,[9,8,1,0,0,0,1,1,2,0,1,3,0,1,0,0,0,0]],[9,3,[9,5,1,3,1,0,1,0,1,0,1,1,1,0,2,1,0,0]],[9,5,[9,8,0,1,0,0,0,2,3,2,0,1,0,0,0,1,0,0]],[8,14,[9,6,2,1,0,0,1,0,2,1,0,2,1,1,0,1,0,0]],[7,3,[9,7,0,2,0,1,0,1,1,0,1,3,0,0,1,0,1,0]],[10,0,[9,7,1,1,0,0,1,0,3,1,0,2,0,1,0,0,1,0]],[10,1,[9,6,2,1,0,0,0,3,0,1,1,1,1,1,0,0,0,1]],[6,12,[9,7,0,2,0,0,0,1,1,1,3,1,0,0,1,1,0,0]],[4,12,[9,8,0,1,0,0,0,0,1,1,3,3,0,0,0,1,0,0]],[4,13,[8,5,2,1,0,0,1,0,0,0,2,2,2,0,0,0,1,0]],[7,14,[8,7,1,0,0,0,2,1,0,2,1,1,0,1,0,0,0,0]],[9,14,[8,6,1,1,0,0,2,0,1,1,1,1,1,0,0,1,0,0]],[7,0,[8,6,0,2,0,0,0,1,1,0,2,2,0,0,1,0,0,1]],[5,12,[8,6,1,1,0,0,2,0,1,0,2,1,0,1,1,0,0,0]],[8,4,[8,8,0,0,0,1,0,2,1,1,2,1,0,0,0,0,0,0]],[10,13,[8,7,1,0,0,3,0,1,1,0,2,0,1,0,0,0,0,0]],[2,0,[8,6,1,1,0,0,1,1,3,0,1,0,1,0,1,0,0,0]],[6,14,[7,4,1,2,0,0,0,0,0,1,0,3,1,0,1,1,0,0]],[8,12,[7,6,0,1,0,0,1,0,0,1,2,2,0,0,0,0,0,1]],[11,14,[7,6,1,0,0,0,3,0,0,0,2,1,0,1,0,0,0,0]],[8,0,[7,6,0,1,0,0,1,1,2,0,1,1,0,0,0,0,0,1]],[11,3,[7,3,0,4,0,0,0,0,0,0,2,1,0,0,0,2,2,0]],[7,5,[7,7,0,0,0,0,1,0,5,1,0,0,0,0,0,0,0,0]],[7,1,[7,6,1,0,0,0,0,2,0,1,1,2,0,1,0,0,0,0]],[3,12,[7,5,0,2,0,0,0,1,0,2,1,1,0,0,0,1,1,0]],[10,12,[7,6,1,0,0,1,1,1,1,0,1,1,0,1,0,0,0,0]],[2,14,[7,4,2,1,0,1,1,0,0,0,1,1,1,1,1,0,0,0]],[11,6,[6,5,0,1,0,0,1,0,0,1,3,0,0,0,0,1,0,0]],[9,13,[5,4,0,1,0,0,0,2,1,0,1,0,0,0,0,0,1,0]],[4,14,[5,4,1,0,0,0,0,0,0,1,1,2,1,0,0,0,0,0]],[10,14,[4,1,2,1,0,0,0,0,0,0,0,1,0,2,0,1,0,0]],[0,14,[3,3,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0]]],"g":[1,1,0,1,1,1,1,0,0,0,0,0,0,1,1],"gn":["Centro inventato","Musei inventati"],"gu":[[152,183,234,0],[118,150,187,0],[13,10,16,0],[21,23,31,0]]}}</script>
 <script>
@@ -984,9 +380,9 @@ const $ = i => document.getElementById(i),
   TV = ['Non indicato', 'In coppia', 'Con amici', 'Da solo', 'Per affari'],
   LN = ['Italiano', 'Tedesco', 'Inglese', 'Altre', 'Non indicata'],
   PE = [
-    ['2012-2019', 2012, 2019, 'var(--c1)'],
-    ['2020-2021', 2020, 2021, 'var(--c2)'],
-    ['2022-2025', 2022, 2025, 'var(--c3)']
+    ['2012-2019', 2012, 2019, 'var(--prima)'],
+    ['2020-2021', 2020, 2021, 'var(--covid)'],
+    ['2022-2025', 2022, 2025, 'var(--dopo)']
   ],
   Y0 = 2012,
   Y1 = 2025,
@@ -1062,15 +458,15 @@ function bars(rows, max) {
   }, el('span', {}, r.l), el('div', {
     class: 'tr'
   }, el('i', {
-    style: `width:calc((100% - 64px)*${r.v/max})`
+    style: `width:calc((100% - 64px)*${r.v/max})` + (r.c ? `;background:${r.c}` : '')
   }), el('span', {}, r.t))))
 }
 
 function cell(p, max, tip, txt) {
   const x = max ? Math.min(1, p / max) : 0;
   return el('td', {
-    class: 'c' + (x > .82 ? ' hi' : ''),
-    style: `--p:${(x*100).toFixed(0)}%`,
+    class: 'c',
+    style: `--p:${x.toFixed(2)}`,
     'data-tip': tip
   }, txt)
 }
@@ -1081,7 +477,7 @@ const nice = m => {
 
 function columns(host, lab, val, o) {
   host = $(host);
-  const W = Math.max(host.clientWidth, 280),
+  const W = Math.max(host.clientWidth, 200),
     H = o.h || 250,
     l = 44,
     b = o.sub ? 40 : 24,
@@ -1115,7 +511,7 @@ function columns(host, lab, val, o) {
       x2: W,
       y1: y(v),
       y2: y(v),
-      stroke: v ? 'var(--grid)' : 'var(--base)'
+      stroke: v ? 'var(--linea)' : 'var(--base)'
     }), sv('text', {
       x: l - 6,
       y: y(v) + 4,
@@ -1123,11 +519,10 @@ function columns(host, lab, val, o) {
     }, o.ax(v)))
   }
   lab.forEach((q, i) => {
-    const w = Math.min(24, bw - 4),
+    const w = Math.min(46, bw * .7),
       x = l + i * bw + (bw - w) / 2,
       yy = y(val[i]),
       h = H - b - yy,
-      r = Math.min(4, h),
       g = sv('g', {
         'data-tip': o.tip(i)
       });
@@ -1138,11 +533,14 @@ function columns(host, lab, val, o) {
       height: H - b - t,
       fill: 'transparent'
     }));
-    if (h > 0) g.append(sv('path', {
-      d: `M${x},${H-b}V${yy+r}q0,${-r} ${r},${-r}H${x+w-r}q${r},0 ${r},${r}V${H-b}Z`,
-      fill: 'var(--c1)'
+    if (h > 0) g.append(sv('rect', {
+      x,
+      y: yy,
+      width: w,
+      height: h,
+      fill: 'var(--barra)'
     }));
-    if (bw > 30 && val[i]) g.append(sv('text', {
+    if (bw > 38 && val[i] && o.lb) g.append(sv('text', {
       x: x + w / 2,
       y: yy - 5,
       'text-anchor': 'middle',
@@ -1170,7 +568,7 @@ function lines(host, lab, ser, o) {
     l = o.l || 40,
     t = 10,
     b = 22,
-    rr = 8,
+    rr = o.nomi ? 82 : 8, // spazio a destra per i nomi delle linee
     mx = Math.max(...ser.flatMap(s => s.v || [0]));
   if (!mx) {
     host.replaceChildren(vuoto());
@@ -1203,7 +601,7 @@ function lines(host, lab, ser, o) {
     x2: W - rr,
     y1: y(v),
     y2: y(v),
-    stroke: v ? 'var(--grid)' : 'var(--base)'
+    stroke: v ? 'var(--linea)' : 'var(--base)'
   }), sv('text', {
     x: l - 6,
     y: y(v) + 4,
@@ -1222,11 +620,30 @@ function lines(host, lab, ser, o) {
         points: k.v.map((v, i) => x(i) + ',' + y(v)).join(' '),
         fill: 'none',
         stroke: k.c,
-        'stroke-width': 2,
+        'stroke-width': 2.5,
         'stroke-linejoin': 'round',
         'stroke-linecap': 'round'
       }))
     }
+  // il nome sta accanto alla fine della linea, distanziato se due linee finiscono vicine
+  if (o.nomi) {
+    const fine = ser.filter(k => k.v).map((k, i) => [y(k.v[k.v.length - 1]), i]).sort((a, b) => a[0] - b[0]);
+    let prima = -99;
+    for (const [q, i] of fine) {
+      const yy = Math.max(q, prima + 17);
+      prima = yy;
+      s.append(sv('path', {
+        d: `M${W - rr + 3},${q}L${W - rr + 12},${yy}`,
+        stroke: ser.filter(k => k.v)[i].c,
+        'stroke-width': 1.5,
+        fill: 'none'
+      }), sv('text', {
+        x: W - rr + 16,
+        y: yy + 4,
+        class: 'v'
+      }, o.nomi[i]))
+    }
+  }
   const c = sv('line', {
       y1: t,
       y2: H - b,
@@ -1236,7 +653,7 @@ function lines(host, lab, ser, o) {
     dots = ser.filter(k => k.v).map(k => [k, sv('circle', {
       r: 4,
       fill: k.c,
-      stroke: 'var(--s)',
+      stroke: 'var(--carta)',
       'stroke-width': 2,
       visibility: 'hidden'
     })]);
@@ -1258,6 +675,63 @@ function lines(host, lab, ser, o) {
   s.addEventListener('pointerleave', () => {
     for (const n of [c, ...dots.map(d => d[1])]) n.setAttribute('visibility', 'hidden');
     notip()
+  });
+  host.replaceChildren(s)
+}
+// Due serie a confronto, una sopra e una sotto la stessa linea.
+function riflesso(host, voci, sopra, sotto, o) {
+  host = $(host);
+  const W = Math.max(host.clientWidth, 280),
+    stretto = W < 600,
+    H = stretto ? 330 : 430,
+    fascia = 30, // striscia centrale con i nomi delle voci
+    mx = Math.max(...sopra.v, ...sotto.v);
+  if (!mx) {
+    host.replaceChildren(vuoto());
+    return
+  }
+  const scala = (H - fascia - 44) / (Math.max(...sopra.v) + Math.max(...sotto.v)),
+    linea = 22 + Math.max(...sopra.v) * scala,
+    bw = W / voci.length,
+    s = sv('svg', {
+      viewBox: `0 0 ${W} ${H}`,
+      height: H,
+      role: 'img',
+      'aria-label': `${o.aria}: ${sopra.nome} sopra, ${sotto.nome} sotto`
+    });
+  voci.forEach((m, i) => {
+    const g = sv('g', {
+      'data-tip': `${m}\n${sopra.nome}: ${f(sopra.v[i])}%\n${sotto.nome}: ${f(sotto.v[i])}%`
+    });
+    g.append(sv('rect', {
+      x: i * bw,
+      width: bw,
+      height: H,
+      fill: 'transparent'
+    }));
+    for (const [z, giu] of [[sopra, 0], [sotto, 1]]) {
+      const h = z.v[i] * scala,
+        y = giu ? linea + fascia : linea - h;
+      g.append(sv('rect', {
+        x: i * bw + 1,
+        y,
+        width: bw - 2,
+        height: h,
+        fill: z.c
+      }));
+      if (z.v[i]) g.append(sv('text', {
+        x: (i + .5) * bw,
+        y: giu ? y + h + 16 : y - 6,
+        'text-anchor': 'middle',
+        class: 'v'
+      }, f(z.v[i], 0) + (stretto ? '' : '%')))
+    }
+    g.append(sv('text', {
+      x: (i + .5) * bw,
+      y: linea + fascia / 2 + 4,
+      'text-anchor': 'middle'
+    }, stretto ? o.breve(m) : m));
+    s.append(g)
   });
   host.replaceChildren(s)
 }
@@ -1293,15 +767,15 @@ for (let y = 2026; y >= 2010; y--) {
 $('f0').prepend(el('option', {
   value: '',
   selected: ''
-}, 'Inizio'));
+}, 'inizio'));
 $('f1').prepend(el('option', {
   value: '',
   selected: ''
-}, 'Fine'));
+}, 'fine'));
 $('f0').value = $('f1').value = '';
 $('ft').append(el('option', {
   value: ''
-}, 'Tutti'), ...T.map((t, i) => el('option', {
+}, 'tutti i tipi di visita'), ...T.map((t, i) => el('option', {
   value: i
 }, t)));
 
@@ -1310,7 +784,7 @@ function attOpt() {
     v = $('fa').value;
   $('fa').replaceChildren(el('option', {
     value: ''
-  }, 'Tutte'), ...T.map((n, i) => i).filter(i => t === '' || +t === i).map(i => el('optgroup', {
+  }, 'tutte le attrazioni'), ...T.map((n, i) => i).filter(i => t === '' || +t === i).map(i => el('optgroup', {
     label: T[i]
   }, ...A.map((a, j) => j).filter(j => A[j][1] === i && nR[j]).sort((a, b) => nR[b] - nR[a]).map(j => el(
     'option', {
@@ -1362,14 +836,11 @@ function draw() {
   // numeri chiave e attrazioni
   put('kp', ...[
     ['Visite recensite', nf.format(n), nf.format(R.length)],
-    ['Attrazioni recensite', nf.format(byA.filter(Boolean).length), nf.format(nR.filter(Boolean).length)],
+    ['Attrazioni', nf.format(byA.filter(Boolean).length), nf.format(nR.filter(Boolean).length)],
     ['Voto medio', n ? f(mean(F), 2) : '–', TOT[0]],
-    ['Sentiment positivo (in italiano)', pos(F), TOT[1]]
-  ].map(([a, b, c]) => el('div', {
-    class: 'k'
-  }, el('span', {
-    class: 'm'
-  }, a), el('b', {}, b), n < R.length ? el('small', {}, 'Senza filtri: ' + c) : null)));
+    ['Positive (in italiano)', pos(F), TOT[1]]
+  ].map(([nome, v, tutto]) => el('div', {}, el('dt', {}, nome, n < R.length ? el('small', {}, 'Senza filtri: ' + tutto) :
+    null), el('dd', {}, v))));
   const tp = byA.map((v, i) => [v, i]).filter(x => x[0]).sort((a, b) => b[0] - a[0]);
   put('top', ...(n ? bars(tp.slice(0, 12).map(([v, i]) => ({
     l: A[i][0],
@@ -1455,14 +926,30 @@ function draw() {
     tip: i => `${nf.format(cy[i])} visite recensite\n${ys[i]}\nVariazione: ${vv[i]}`
   });
   columns('an0', ys, cy, {
-    h: 210,
+    h: 170,
     aria: 'Visite recensite per anno',
     band: cov,
     ax: v => nf.format(v),
-    lb: v => nf.format(v),
     sh: 2,
     tip: i => `${nf.format(cy[i])} visite recensite\n${ys[i]}\nVariazione: ${vv[i]}`
   });
+  // grafico principale: i mesi di chi scrive in italiano e di chi scrive in un'altra lingua
+  const perLingua = [V.filter(r => r[6] === 0), V.filter(r => r[6] > 0 && r[6] < 4)].map(q => {
+    const mesi = cnt(q, r => r[2] - 1, 12);
+    return [mesi.map(v => q.length ? 100 * v / q.length : 0), q.length]
+  });
+  const LATI = [['In italiano', 'var(--porfido)'], ['In altre lingue', 'var(--cielo)']];
+  riflesso('grande', MM, ...LATI.map(([nome, c], i) => ({
+    nome,
+    c,
+    v: perLingua[i][0]
+  })), {
+    aria: 'Quota di visite recensite per mese',
+    breve: m => m[0]
+  });
+  put('grandeT', ...LATI.map(([nome, c], i) => el('span', {
+    style: '--k:' + c
+  }, `${nome}, ${i ? 'sotto' : 'sopra'} (${nf.format(perLingua[i][1])}${nTxt(perLingua[i][1])})`)));
   columns('ms0', MM, mm.map(v => N ? 100 * v / N : 0), {
     h: 200,
     aria: 'Quota per mese',
@@ -1484,7 +971,7 @@ function draw() {
       $('sm').append(q);
       lines(h, ys, [{
         v: ty[i],
-        c: 'var(--c1)'
+        c: 'var(--barra)'
       }], {
         h: 120,
         two: true,
@@ -1557,6 +1044,7 @@ function draw() {
     v: p.n ? p.m.map(v => 100 * v / p.n) : null
   })), {
     h: 270,
+    nomi: pp.filter(p => p.n).map(p => p.l),
     aria: 'Quota per mese nei tre periodi',
     ax: v => f(v, v % 1 ? 1 : 0) + '%',
     tip: i => `${MM[i]}\n` + pp.map(p => `${p.l}: ${pc(p.m[i],p.n)} (${nf.format(p.m[i])})`).join('\n')
@@ -1604,10 +1092,10 @@ function show(id, foc) {
   if (g) gInit();
   go();
   if (g) gMini();
-  document.title = TABS[ids.indexOf(id)].textContent + ' | Bolzano: cosa si visita, quando e come cambia';
+  document.title = TABS[ids.indexOf(id)].textContent + ' | Bolzano';
   if (ch) {
-    const y = $('bar').getBoundingClientRect().top + scrollY,
-      h = document.querySelector('header').offsetHeight;
+    const testata = document.querySelector('header'),
+      h = testata.offsetTop + testata.offsetHeight;
     if (scrollY > h) scrollTo(0, h)
   }
 }
@@ -1693,9 +1181,9 @@ $('hA').textContent = nf.format(nR.filter(Boolean).length);
 const G = D.G,
   NG = G.n.length,
   GRP = [
-    ['Città e cultura', [0, 1, 2, 3, 7], 'var(--c1)'],
-    ['Natura, tour e trasporti', [4, 5, 8, 10], 'var(--c2)'],
-    ['Gusto e shopping', [6, 9], 'var(--c3)'],
+    ['Città e cultura', [0, 1, 2, 3, 7], 'var(--porfido)'],
+    ['Natura, tour e trasporti', [4, 5, 8, 10], 'var(--vigne)'],
+    ['Gusto e shopping', [6, 9], 'var(--mele)'],
     ['Altro', [11], 'var(--base)']
   ],
   gcol = i => GRP.find(g => g[1].includes(A[G.n[i]][1]))[2],
@@ -1713,12 +1201,12 @@ $('gf').append(el('option', {
 }, '–'), ...[0, 1, 2, 3].map(i => el('option', {
   value: i
 }, G.f[i][0])));
-const GCOL = ['var(--c1)', 'var(--c2)'],
+const GCOL = ['var(--porfido)', 'var(--cielo)'],
   byG = () => $('gc').value === 'g',
-  ncol = i => byG() ? (GCOL[G.g[i]] || 'var(--mut)') : gcol(i),
+  ncol = i => byG() ? (GCOL[G.g[i]] || 'var(--base)') : gcol(i),
   gname = i => G.g[i] < 0 ? 'Nessun gruppo stabile' : 'Gruppo: ' + G.gn[G.g[i]];
 const gleg = () => put('gl', ...(byG() ? [...G.gn.map((n, j) => [n, GCOL[j]]), ['Nessun gruppo stabile',
-  'var(--mut)']] : GRP.slice(0, 3).map(g => [g[0], g[2]])).map(g => el('span', {
+  'var(--base)']] : GRP.slice(0, 3).map(g => [g[0], g[2]])).map(g => el('span', {
   style: '--k:' + g[1]
 }, g[0])));
 gleg();
@@ -1843,7 +1331,7 @@ function gInit() {
       cy: y,
       r: 0,
       fill: ncol(i),
-      stroke: 'var(--s)',
+      stroke: 'var(--carta)',
       'stroke-width': 1.5
     });
     g.append(h, c);
@@ -1941,7 +1429,7 @@ function gDraw() {
     c.style.r = v ? rr(i) + 'px' : '0px';
     h.setAttribute('r', v ? Math.max(12, rr(i)) : 0);
     c.style.opacity = o;
-    c.setAttribute('stroke', i === sel ? 'var(--ink)' : 'var(--s)');
+    c.setAttribute('stroke', i === sel ? 'var(--ink)' : 'var(--carta)');
     g.style.pointerEvents = v ? 'auto' : 'none';
     g.setAttribute('data-tip',
       `${gn(i)}\n${T[A[G.n[i]][1]]}\n${gname(i)}\n${nf.format(v)} visitatori, ${nf.format(G.m[i][fr])} anche in altre strutture` +
@@ -2051,7 +1539,7 @@ function gMini() {
         cy: y,
         r: rr(i),
         fill: ncol(i),
-        stroke: 'var(--s)',
+        stroke: 'var(--carta)',
         'stroke-width': 1,
         opacity: on.has(i) ? 1 : .3,
         'data-tip': `${gn(i)}\n${nf.format(G.v[i][fr])} visitatori, ${nf.format(G.m[i][fr])} anche in altre strutture`
